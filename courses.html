@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>المقررات · Modern Learning Skills</title>
+  <meta name="description" content="مقررات تجريبية مع محاضرات PDF وفيديوهات واختبارات قصيرة ومراجع.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="student" data-page="courses">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل القائمة والمعاينات.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">بيانات تجريبية. المحاضرات والفيديوهات نموذجية.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><a href="student-dashboard.html">لوحة الطالب</a></li><li aria-current="page">المقررات</li></ol></nav>
+
+    <header class="page-head">
+      <h1>المقررات</h1>
+      <p>لكل مقرر الدكتور ومواعيده، ومواده: محاضرات PDF وفيديوهات وتكليف واختبار قصير. زر "معاينة" يفتح الملف، وزر "تشغيل" يفتح الفيديو.</p>
+    </header>
+
+    <div class="filter-bar">
+      <div class="field">
+        <label for="courseSearch">ابحث عن مقرر أو دكتور أو نوع مادة</label>
+        <input class="input" id="courseSearch" type="search" placeholder="مثال: قواعد البيانات، أو اختبار قصير" data-filter-for="courseList" data-filter-type="text">
+        <p class="hint">اكتب جزءاً من الاسم، وستظهر المقررات المطابقة فقط.</p>
+      </div>
+      <p class="result-count" data-filter-count="courseList" aria-live="polite"></p>
+    </div>
+
+    <div class="grid-2" id="courseList">
+
+      <article class="course-card" data-filter-item data-search="تطوير تطبيقات الويب د. رنا العتيبي محاضرة فيديو تكليف اختبار قصير HTML CSS">
+        <div class="course-head">
+          <h2>تطوير تطبيقات الويب</h2>
+          <p>د. رنا العتيبي · الأحد 9:00 – 10:30 ص · القاعة ب-204</p>
+        </div>
+        <div class="course-body">
+          <ul class="resource-list">
+            <li class="resource"><div><span class="resource-type">محاضرة (PDF)</span><p class="item-title">الأسبوع 5: تخطيط الصفحات المتجاوبة</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="preview" data-kind="pdf" data-title="الأسبوع 5: تخطيط الصفحات المتجاوبة">معاينة</button></li>
+            <li class="resource"><div><span class="resource-type">فيديو تسجيلي</span><p class="item-title">Flexbox وGrid خطوة بخطوة (18 دقيقة)</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="preview" data-kind="video" data-title="Flexbox وGrid خطوة بخطوة">تشغيل</button></li>
+            <li class="resource"><div><span class="resource-type">تكليف</span><p class="item-title">صفحة شخصية متجاوبة · التسليم 1 ديسمبر</p></div><a class="btn btn-outline btn-sm" href="assignments.html">فتح التكليف</a></li>
+            <li class="resource"><div><span class="resource-type">اختبار قصير</span><p class="item-title">لغات الويب الأساسية (3 أسئلة)</p></div><button type="button" class="btn btn-accent btn-sm" data-action="quiz" data-quiz="web">ابدأ الاختبار</button></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="course-card" data-filter-item data-search="قواعد البيانات د. كريم ناصر محاضرة فيديو تكليف اختبار قصير SQL التطبيع JOIN">
+        <div class="course-head">
+          <h2>قواعد البيانات</h2>
+          <p>د. كريم ناصر · الاثنين 11:00 ص – 12:30 م · المعمل 3</p>
+        </div>
+        <div class="course-body">
+          <ul class="resource-list">
+            <li class="resource"><div><span class="resource-type">محاضرة (PDF)</span><p class="item-title">المحاضرة 9: التطبيع (Normalization)</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="preview" data-kind="pdf" data-title="المحاضرة 9: التطبيع">معاينة</button></li>
+            <li class="resource"><div><span class="resource-type">فيديو تسجيلي</span><p class="item-title">كتابة استعلامات JOIN (22 دقيقة)</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="preview" data-kind="video" data-title="كتابة استعلامات JOIN">تشغيل</button></li>
+            <li class="resource"><div><span class="resource-type">تكليف</span><p class="item-title">مخطط ER لنظام عيادة · تم التسليم</p></div><a class="btn btn-outline btn-sm" href="assignments.html">فتح التكليف</a></li>
+            <li class="resource"><div><span class="resource-type">اختبار قصير</span><p class="item-title">أوامر SQL والتطبيع (3 أسئلة)</p></div><button type="button" class="btn btn-accent btn-sm" data-action="quiz" data-quiz="db">ابدأ الاختبار</button></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="course-card" data-filter-item data-search="تفاعل الإنسان مع الحاسب د. منى صالح محاضرة فيديو تكليف مرجع اختبار قصير إمكانية الوصول WCAG">
+        <div class="course-head">
+          <h2>تفاعل الإنسان مع الحاسب</h2>
+          <p>د. منى صالح · الثلاثاء 1:00 – 2:30 م · الاستوديو 2</p>
+        </div>
+        <div class="course-body">
+          <ul class="resource-list">
+            <li class="resource"><div><span class="resource-type">محاضرة (PDF)</span><p class="item-title">قائمة فحص تقييم الاستخدام</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="preview" data-kind="pdf" data-title="قائمة فحص تقييم الاستخدام">معاينة</button></li>
+            <li class="resource"><div><span class="resource-type">فيديو تسجيلي</span><p class="item-title">مقابلات المستخدمين: الأساسيات (14 دقيقة)</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="preview" data-kind="video" data-title="مقابلات المستخدمين: الأساسيات">تشغيل</button></li>
+            <li class="resource"><div><span class="resource-type">تكليف</span><p class="item-title">بطاقات شخصيات المستخدمين · التقييم 88 من 100</p></div><a class="btn btn-outline btn-sm" href="assignments.html">فتح التكليف</a></li>
+            <li class="resource"><div><span class="resource-type">مرجع</span><p class="item-title">إرشادات إمكانية الوصول (ملخص WCAG)</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="preview" data-kind="resource" data-title="إرشادات إمكانية الوصول">فتح</button></li>
+            <li class="resource"><div><span class="resource-type">اختبار قصير</span><p class="item-title">التصميم وإمكانية الوصول (3 أسئلة)</p></div><button type="button" class="btn btn-accent btn-sm" data-action="quiz" data-quiz="hci">ابدأ الاختبار</button></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="course-card" data-filter-item data-search="الاحتمالات والإحصاء د. طارق حداد محاضرة فيديو تكليف اختبار قصير المتوسط الوسيط">
+        <div class="course-head">
+          <h2>الاحتمالات والإحصاء</h2>
+          <p>د. طارق حداد · الخميس 10:00 – 11:30 ص · القاعة أ-112</p>
+        </div>
+        <div class="course-body">
+          <ul class="resource-list">
+            <li class="resource"><div><span class="resource-type">محاضرة (PDF)</span><p class="item-title">الفصل 4: الإحصاء الوصفي</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="preview" data-kind="pdf" data-title="الفصل 4: الإحصاء الوصفي">معاينة</button></li>
+            <li class="resource"><div><span class="resource-type">فيديو تسجيلي</span><p class="item-title">المتوسط والوسيط والتشتت (15 دقيقة)</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="preview" data-kind="video" data-title="المتوسط والوسيط والتشتت">تشغيل</button></li>
+            <li class="resource"><div><span class="resource-type">تكليف</span><p class="item-title">تمارين الإحصاء الوصفي · متأخر</p></div><a class="btn btn-outline btn-sm" href="assignments.html">فتح التكليف</a></li>
+            <li class="resource"><div><span class="resource-type">اختبار قصير</span><p class="item-title">المقاييس الإحصائية (3 أسئلة)</p></div><button type="button" class="btn btn-accent btn-sm" data-action="quiz" data-quiz="prob">ابدأ الاختبار</button></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+    <div class="empty-state" data-filter-empty="courseList" hidden>لا يوجد مقرر يطابق البحث. جرّب كلمة أخرى.</div>
+
+  </main>
+</body>
+</html>

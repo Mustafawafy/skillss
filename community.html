@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مجتمع الطلاب · Modern Learning Skills</title>
+  <meta name="description" content="مجموعات حسب الكلية والتخصص والسنة، وطلاب لديهم اهتمامات مشتركة، ومشاريع تبحث عن أعضاء.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="student" data-page="community">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل الانضمام والرسائل.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">بيانات تجريبية. الانضمام والرسائل لا تُرسل إلى أي خادم.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><a href="student-dashboard.html">لوحة الطالب</a></li><li aria-current="page">مجتمع الطلاب</li></ol></nav>
+
+    <header class="page-head">
+      <h1>مجتمع الطلاب</h1>
+      <p>ابدأ بالانضمام إلى مجموعة من القسم "المجموعات". بعد الانضمام تظهر في "مجموعاتي"، ويمكنك فتحها والكتابة فيها. ثم تجد زملاء بنفس اهتماماتك، وفرق مشاريع تبحث عن أعضاء.</p>
+    </header>
+
+    <section class="block" aria-labelledby="my-groups-title">
+      <h2 id="my-groups-title">مجموعاتي</h2>
+      <div class="card">
+        <ul class="list-plain" id="myGroupsList"></ul>
+        <div class="empty-state" id="myGroupsEmpty">لم تنضم إلى أي مجموعة بعد. اضغط "انضم" على أي مجموعة في القسم التالي، وستظهر هنا.</div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="groups-title">
+      <h2 id="groups-title">المجموعات</h2>
+      <p class="muted">المجموعة مكان يجتمع فيه الطلاب حول موضوع مشترك: الكلية، أو التخصص، أو السنة، أو مذاكرة مادة بعينها.</p>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="groupSearch">ابحث عن مجموعة</label>
+          <input class="input" id="groupSearch" type="search" placeholder="مثال: الخوارزميات أو السنة الثالثة" data-filter-for="groupList" data-filter-type="text">
+        </div>
+        <div class="field">
+          <span class="label" id="groupTypeLabel">نوع المجموعة</span>
+          <div class="cluster" role="group" aria-labelledby="groupTypeLabel">
+            <button type="button" class="chip-btn" aria-pressed="true" data-filter-for="groupList" data-filter-type="chip" data-filter-attr="type" data-filter-value="all">الكل</button>
+            <button type="button" class="chip-btn" aria-pressed="false" data-filter-for="groupList" data-filter-type="chip" data-filter-attr="type" data-filter-value="college">الكلية</button>
+            <button type="button" class="chip-btn" aria-pressed="false" data-filter-for="groupList" data-filter-type="chip" data-filter-attr="type" data-filter-value="major">التخصص</button>
+            <button type="button" class="chip-btn" aria-pressed="false" data-filter-for="groupList" data-filter-type="chip" data-filter-attr="type" data-filter-value="year">السنة الدراسية</button>
+            <button type="button" class="chip-btn" aria-pressed="false" data-filter-for="groupList" data-filter-type="chip" data-filter-attr="type" data-filter-value="study">مذاكرة</button>
+          </div>
+          <p class="hint">اختر نوعاً لتعرض المجموعات من هذا النوع فقط.</p>
+        </div>
+        <p class="result-count" data-filter-count="groupList" aria-live="polite"></p>
+      </div>
+
+      <div class="group-grid" id="groupList">
+        <article class="group-card" data-group-id="g1" data-group-name="مجتمع كلية الحوسبة ونظم المعلومات" data-filter-item data-type="college" data-search="كلية الحوسبة ونظم المعلومات إعلانات فعاليات جلسات مذاكرة">
+          <span class="badge badge-neutral">كلية</span>
+          <h3>مجتمع كلية الحوسبة ونظم المعلومات</h3>
+          <p>إعلانات وفعاليات وجلسات مذاكرة مفتوحة لطلاب الكلية.</p>
+          <div class="group-foot">
+            <span class="badge badge-ok member-mark" hidden>أنت عضو</span>
+            <div class="item-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-action="join-group">انضم</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="open-group" data-group-name="مجتمع كلية الحوسبة ونظم المعلومات" hidden>فتح</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="leave-group" hidden>مغادرة</button>
+            </div>
+          </div>
+        </article>
+        <article class="group-card" data-group-id="g2" data-group-name="طلاب هندسة البرمجيات" data-filter-item data-type="major" data-search="هندسة البرمجيات تخطيط المقررات التدريب الصيفي مشاريع التخرج">
+          <span class="badge badge-neutral">تخصص</span>
+          <h3>طلاب هندسة البرمجيات</h3>
+          <p>نصائح التخطيط للمقررات، والتدريب الصيفي، ومشاريع التخرج.</p>
+          <div class="group-foot">
+            <span class="badge badge-ok member-mark" hidden>أنت عضو</span>
+            <div class="item-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-action="join-group">انضم</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="open-group" data-group-name="طلاب هندسة البرمجيات" hidden>فتح</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="leave-group" hidden>مغادرة</button>
+            </div>
+          </div>
+        </article>
+        <article class="group-card" data-group-id="g3" data-group-name="دفعة السنة الثالثة" data-filter-item data-type="year" data-search="السنة الثالثة دفعة تذكيرات التكاليف الامتحانات">
+          <span class="badge badge-neutral">سنة دراسية</span>
+          <h3>دفعة السنة الثالثة</h3>
+          <p>تذكيرات بالتكاليف والامتحانات لطلاب السنة الثالثة.</p>
+          <div class="group-foot">
+            <span class="badge badge-ok member-mark" hidden>أنت عضو</span>
+            <div class="item-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-action="join-group">انضم</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="open-group" data-group-name="دفعة السنة الثالثة" hidden>فتح</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="leave-group" hidden>مغادرة</button>
+            </div>
+          </div>
+        </article>
+        <article class="group-card" data-group-id="g4" data-group-name="حلقة الخوارزميات" data-filter-item data-type="study" data-search="الخوارزميات مذاكرة مسألة أسبوعية حلقة">
+          <span class="badge badge-gold">مذاكرة</span>
+          <h3>حلقة الخوارزميات</h3>
+          <p>حل مسألة أسبوعياً بعد محاضرات يوم الأربعاء.</p>
+          <div class="group-foot">
+            <span class="badge badge-ok member-mark" hidden>أنت عضو</span>
+            <div class="item-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-action="join-group">انضم</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="open-group" data-group-name="حلقة الخوارزميات" hidden>فتح</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="leave-group" hidden>مغادرة</button>
+            </div>
+          </div>
+        </article>
+        <article class="group-card" data-group-id="g5" data-group-name="مجموعة قواعد البيانات" data-filter-item data-type="study" data-search="قواعد البيانات SQL استعلامات التطبيع مذاكرة">
+          <span class="badge badge-gold">مذاكرة</span>
+          <h3>مجموعة قواعد البيانات</h3>
+          <p>مشاركة استعلامات SQL وتدريبات التطبيع.</p>
+          <div class="group-foot">
+            <span class="badge badge-ok member-mark" hidden>أنت عضو</span>
+            <div class="item-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-action="join-group">انضم</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="open-group" data-group-name="مجموعة قواعد البيانات" hidden>فتح</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="leave-group" hidden>مغادرة</button>
+            </div>
+          </div>
+        </article>
+        <article class="group-card" data-group-id="g6" data-group-name="حلقة نقد تصميم الواجهات" data-filter-item data-type="study" data-search="تصميم الواجهات نقد النماذج الأولية إمكانية الوصول مذاكرة">
+          <span class="badge badge-gold">مذاكرة</span>
+          <h3>حلقة نقد تصميم الواجهات</h3>
+          <p>مراجعة النماذج الأولية وقائمة فحص إمكانية الوصول.</p>
+          <div class="group-foot">
+            <span class="badge badge-ok member-mark" hidden>أنت عضو</span>
+            <div class="item-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-action="join-group">انضم</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="open-group" data-group-name="حلقة نقد تصميم الواجهات" hidden>فتح</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="leave-group" hidden>مغادرة</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-state" data-filter-empty="groupList" hidden>لا توجد مجموعة تطابق البحث أو النوع المختار.</div>
+    </section>
+
+    <section class="block" aria-labelledby="people-title">
+      <h2 id="people-title">طلاب لديهم اهتمامات مشتركة</h2>
+      <p class="muted">ابحث بالاهتمام أو التخصص أو السنة. الزر "راسل" يفتح نموذج رسالة تجريبية.</p>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="peopleSearch">ابحث بالاهتمام أو التخصص أو السنة</label>
+          <input class="input" id="peopleSearch" type="search" placeholder="مثال: إمكانية الوصول أو قواعد البيانات" data-filter-for="peopleList" data-filter-type="text">
+        </div>
+        <p class="result-count" data-filter-count="peopleList" aria-live="polite"></p>
+      </div>
+      <div class="card-grid" id="peopleList">
+        <article class="person-card" data-filter-item data-search="سارة محمود هندسة البرمجيات السنة الثانية إمكانية الوصول تصميم الواجهات الواجهات الأمامية">
+          <div class="person-head"><span class="avatar" aria-hidden="true">سم</span><div><h3>سارة محمود</h3><p>هندسة البرمجيات · السنة الثانية</p></div></div>
+          <div class="tag-list"><span class="tag">إمكانية الوصول</span><span class="tag">تصميم الواجهات</span><span class="tag">الواجهات الأمامية</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="message-person" data-name="سارة محمود">راسل</button>
+        </article>
+        <article class="person-card" data-filter-item data-search="يوسف علي علوم الحاسب السنة الثالثة الخوارزميات قواعد البيانات البرمجة التنافسية">
+          <div class="person-head"><span class="avatar" aria-hidden="true">يع</span><div><h3>يوسف علي</h3><p>علوم الحاسب · السنة الثالثة</p></div></div>
+          <div class="tag-list"><span class="tag">الخوارزميات</span><span class="tag">قواعد البيانات</span><span class="tag">البرمجة التنافسية</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="message-person" data-name="يوسف علي">راسل</button>
+        </article>
+        <article class="person-card" data-filter-item data-search="لينا حداد إدارة الأعمال السنة الأولى التسويق تحليل البيانات مهارات العرض">
+          <div class="person-head"><span class="avatar" aria-hidden="true">لح</span><div><h3>لينا حداد</h3><p>إدارة الأعمال · السنة الأولى</p></div></div>
+          <div class="tag-list"><span class="tag">التسويق</span><span class="tag">تحليل البيانات</span><span class="tag">مهارات العرض</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="message-person" data-name="لينا حداد">راسل</button>
+        </article>
+        <article class="person-card" data-filter-item data-search="خالد عمر نظم المعلومات السنة الثالثة قواعد البيانات تحليل البيانات لوحات المؤشرات">
+          <div class="person-head"><span class="avatar" aria-hidden="true">خع</span><div><h3>خالد عمر</h3><p>نظم المعلومات · السنة الثالثة</p></div></div>
+          <div class="tag-list"><span class="tag">قواعد البيانات</span><span class="tag">تحليل البيانات</span><span class="tag">لوحات المؤشرات</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="message-person" data-name="خالد عمر">راسل</button>
+        </article>
+        <article class="person-card" data-filter-item data-search="مريم حسن هندسة البرمجيات السنة الثالثة تجربة المستخدم أبحاث المستخدمين إمكانية الوصول">
+          <div class="person-head"><span class="avatar" aria-hidden="true">مح</span><div><h3>مريم حسن</h3><p>هندسة البرمجيات · السنة الثالثة</p></div></div>
+          <div class="tag-list"><span class="tag">تجربة المستخدم</span><span class="tag">أبحاث المستخدمين</span><span class="tag">إمكانية الوصول</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="message-person" data-name="مريم حسن">راسل</button>
+        </article>
+      </div>
+      <div class="empty-state" data-filter-empty="peopleList" hidden>لا يوجد طالب بهذا الاهتمام في العرض التجريبي.</div>
+    </section>
+
+    <section class="block" aria-labelledby="projects-title">
+      <h2 id="projects-title">مشاريع تبحث عن أعضاء</h2>
+      <p class="muted">كل مشروع يذكر الأدوار المطلوبة. الزر "طلب انضمام" يفتح نموذجاً يشرح فيه مهاراتك ووقتك.</p>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="projectSearch">ابحث عن مشروع أو مهارة</label>
+          <input class="input" id="projectSearch" type="search" placeholder="مثال: مصمم واجهات أو محلل بيانات" data-filter-for="projectList" data-filter-type="text">
+        </div>
+        <p class="result-count" data-filter-count="projectList" aria-live="polite"></p>
+      </div>
+      <div class="group-grid" id="projectList">
+        <article class="project-card" data-filter-item data-search="تطبيق المفقودات في الجامعة مصمم واجهات مطور واجهات أمامية">
+          <span class="badge badge-info">مشروع</span>
+          <h3>تطبيق المفقودات في الجامعة</h3>
+          <p>تطبيق صغير يساعد في مطابقة بلاغات المفقودات. نحتاج إلى تصميم الواجهة وتطوير الصفحات.</p>
+          <p class="slots">الأدوار المطلوبة: مصمم واجهات، ومطور واجهات أمامية (مكانان)</p>
+          <button type="button" class="btn btn-outline btn-sm" data-action="project-request" data-name="تطبيق المفقودات في الجامعة" data-roles="مصمم واجهات|مطور واجهات أمامية|أخرى">طلب انضمام</button>
+        </article>
+        <article class="project-card" data-filter-item data-search="لوحة مؤشرات الحضور محلل بيانات تحليل الحضور">
+          <span class="badge badge-info">مشروع</span>
+          <h3>لوحة مؤشرات الحضور</h3>
+          <p>تحليل بيانات حضور تجريبية، وبناء لوحة من صفحة واحدة تبيّن المواد التي تحتاج إلى مراجعة.</p>
+          <p class="slots">الأدوار المطلوبة: محلل بيانات (مكان واحد)</p>
+          <button type="button" class="btn btn-outline btn-sm" data-action="project-request" data-name="لوحة مؤشرات الحضور" data-roles="محلل بيانات|أخرى">طلب انضمام</button>
+        </article>
+        <article class="project-card" data-filter-item data-search="مخطط المذاكرة أسبوع الامتحانات مصمم واجهات مطور واجهات أمامية">
+          <span class="badge badge-info">مشروع</span>
+          <h3>مخطط المذاكرة في أسبوع الامتحانات</h3>
+          <p>تطبيق يقترح جلسات مذاكرة بناءً على مواعيد الامتحانات.</p>
+          <p class="slots">الأدوار المطلوبة: مصمم واجهات، ومطور واجهات أمامية (مكان واحد)</p>
+          <button type="button" class="btn btn-outline btn-sm" data-action="project-request" data-name="مخطط المذاكرة في أسبوع الامتحانات" data-roles="مصمم واجهات|مطور واجهات أمامية|أخرى">طلب انضمام</button>
+        </article>
+      </div>
+      <div class="empty-state" data-filter-empty="projectList" hidden>لا يوجد مشروع يطابق البحث.</div>
+    </section>
+
+  </main>
+</body>
+</html>

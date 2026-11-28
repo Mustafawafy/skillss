@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>التكليفات · Modern Learning Skills</title>
+  <meta name="description" content="تكليفات تجريبية بحالات مختلفة مع تسليم الملفات ومتابعة الحالة.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="student" data-page="assignments">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل قائمة الحالات وتسليم الملفات.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">بيانات تجريبية. الملفات لا تُرفع فعلاً في هذه النسخة.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><a href="student-dashboard.html">لوحة الطالب</a></li><li aria-current="page">التكليفات</li></ol></nav>
+
+    <header class="page-head">
+      <h1>التكليفات</h1>
+      <p>كل تكليف له حالة واحدة، والزر الظاهر في البطاقة يناسب هذه الحالة. اختر حالة من القائمة لعرض التكليفات بها فقط.</p>
+    </header>
+
+    <div class="filter-bar">
+      <div class="field narrow">
+        <label for="statusFilter">الحالة</label>
+        <select class="select" id="statusFilter" data-filter-for="assignmentList" data-filter-type="select" data-filter-attr="status">
+          <option value="all">كل الحالات</option>
+          <option value="pending">لم تُسلَّم</option>
+          <option value="submitted">تم التسليم</option>
+          <option value="graded">تم التقييم</option>
+          <option value="overdue">متأخر</option>
+        </select>
+        <p class="hint">مثال: اختر "لم تُسلَّم" لترى ما يجب عليك تسليمه.</p>
+      </div>
+      <p class="result-count" data-filter-count="assignmentList" aria-live="polite"></p>
+    </div>
+
+    <div class="grid-2" id="assignmentList">
+
+      <article class="assign-card" data-filter-item data-assignment-id="a1" data-status="pending" data-search="صفحة شخصية متجاوبة تطوير تطبيقات الويب لم تسلم">
+        <div><span class="badge badge-warn" data-status-badge>لم تُسلَّم</span></div>
+        <h2>صفحة شخصية متجاوبة</h2>
+        <div class="assign-meta"><span>المادة: تطوير تطبيقات الويب</span><span>الموعد: 1 ديسمبر 2026</span></div>
+        <p>صمّم صفحة شخصية تعمل على الهاتف والكمبيوتر، وتحتوي على قائمة تنقل وقسم للمشاريع.</p>
+        <div class="assign-action act-pending">
+          <label class="file-pick">
+            <span>اختر ملف التسليم</span>
+            <span class="file-name" data-file-name>لم يُختر ملف</span>
+            <input type="file" aria-label="اختر ملف التسليم للصفحة الشخصية">
+          </label>
+          <button type="button" class="btn btn-primary" data-action="submit-assignment">تسليم التكليف</button>
+          <p class="hint">التسليم تجريبي، والملف لا يُرفع فعلاً.</p>
+        </div>
+        <div class="assign-action act-submitted" hidden>
+          <p class="submitted-note">تم التسليم.</p>
+          <button type="button" class="btn btn-ghost" data-action="details" data-title="صفحة شخصية متجاوبة" data-intro="ملف التسليم تجريبي ولا يُحفظ فعلاً." data-rows='[["الحالة","تم التسليم"],["الملف","ملف التسليم التجريبي"]]'>عرض التسليم</button>
+        </div>
+      </article>
+
+      <article class="assign-card" data-filter-item data-assignment-id="a2" data-status="submitted" data-search="مخطط ER لنظام عيادة قواعد البيانات تم التسليم">
+        <div><span class="badge badge-ok" data-status-badge>تم التسليم</span></div>
+        <h2>مخطط ER لنظام عيادة</h2>
+        <div class="assign-meta"><span>المادة: قواعد البيانات</span><span>الموعد: 30 نوفمبر 2026</span></div>
+        <p>ارسم مخطط الكيانات والعلاقات لنظام عيادة يضم المرضى والمواعيد والأطباء والعلاجات، وحدّد المفاتيح الأساسية والأجنبية.</p>
+        <div class="assign-action act-submitted">
+          <p class="submitted-note">تم التسليم بتاريخ 28 نوفمبر 2026. التقييم لم يُنشر بعد.</p>
+          <button type="button" class="btn btn-ghost" data-action="details" data-title="مخطط ER لنظام عيادة" data-intro="ملف التسليم تجريبي ولا يُحفظ فعلاً." data-rows='[["الحالة","تم التسليم"],["التقييم","بانتظار التقييم"]]'>عرض التسليم</button>
+        </div>
+      </article>
+
+      <article class="assign-card" data-filter-item data-assignment-id="a3" data-status="graded" data-search="بطاقات شخصيات المستخدمين تفاعل الإنسان مع الحاسب تم التقييم 88">
+        <div><span class="badge badge-info" data-status-badge>تم التقييم: 88 من 100</span></div>
+        <h2>بطاقات شخصيات المستخدمين</h2>
+        <div class="assign-meta"><span>المادة: تفاعل الإنسان مع الحاسب</span><span>الموعد: 20 نوفمبر 2026</span></div>
+        <p>اكتب شخصيتين من ملاحظات المقابلات، وارسم رحلة مستخدم واحدة من أول تسجيل دخول حتى الوصول إلى قاعة المحاضرة.</p>
+        <div class="assign-action">
+          <button type="button" class="btn btn-ghost" data-action="details" data-title="تقييم: بطاقات شخصيات المستخدمين" data-intro="تقييم تجريبي للعرض فقط." data-rows='[["الدرجة","88 من 100"],["ملاحظة الدكتور","تحليل جيد. أضف تفاصيل أكثر لنقاط المعاناة، واربط كل نقطة بجملة من المقابلة."]]'>عرض التقييم</button>
+        </div>
+      </article>
+
+      <article class="assign-card" data-filter-item data-assignment-id="a4" data-status="overdue" data-search="تمارين الإحصاء الوصفي الاحتمالات والإحصاء متأخر">
+        <div><span class="badge badge-bad" data-status-badge>متأخر</span></div>
+        <h2>تمارين الإحصاء الوصفي</h2>
+        <div class="assign-meta"><span>المادة: الاحتمالات والإحصاء</span><span>الموعد: 18 نوفمبر 2026</span></div>
+        <p>احسب الوسط والوسيط والتباين لثلاث مجموعات من البيانات، واكتب ما تدل عليه كل قيمة.</p>
+        <div class="assign-action">
+          <button type="button" class="btn btn-outline" data-action="ask-lecturer">مراسلة الدكتور</button>
+          <p class="hint">التكليف متأخر. راسل الدكتور لتعرف إن كان يمكن التسليم بعد الموعد.</p>
+        </div>
+      </article>
+
+    </div>
+    <div class="empty-state" data-filter-empty="assignmentList" hidden>لا يوجد تكليف بهذه الحالة.</div>
+
+  </main>
+</body>
+</html>

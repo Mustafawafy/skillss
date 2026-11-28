@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>تسجيل الدخول · Modern Learning Skills</title>
+  <meta name="description" content="تسجيل دخول تجريبي لمنصة Modern Learning Skills. لا يتم التحقق من أي بيانات.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="public" data-page="login">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل القوائم والتفاعلات.</p></div></noscript>
+  <main id="main" tabindex="-1">
+
+    <section class="section" aria-labelledby="login-title">
+      <div class="container split">
+        <div class="stack">
+          <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li aria-current="page">تسجيل الدخول</li></ol></nav>
+          <h1 id="login-title">تسجيل الدخول</h1>
+          <p class="lead">استخدم بريدك الجامعي وكلمة المرور. في هذه النسخة التجريبية لا يتم التحقق من البيانات، وأي بريد صحيح مع كلمة مرور من 6 أحرف يفتح المنطقة التي تختارها.</p>
+          <ul class="list-plain card">
+            <li class="list-item"><span>منطقة الطالب: الجداول والمقررات والتكليفات والدرجات.</span></li>
+            <li class="list-item"><span>منطقة عضو هيئة التدريس: المواد والتكاليف ومراجعة النتائج.</span></li>
+            <li class="list-item"><span>منطقة الإدارة: الحسابات والجداول والتقارير.</span></li>
+          </ul>
+        </div>
+
+        <article class="card" data-auth-card>
+          <p class="notice notice-warn">للعرض فقط: لا تُحفظ كلمة المرور ولا تُرسل إلى أي مكان.</p>
+
+          <div class="cluster" role="group" aria-label="وضع الحساب">
+            <button type="button" class="chip-btn" id="tabSignIn" aria-pressed="true">تسجيل الدخول</button>
+            <button type="button" class="chip-btn" id="tabSignUp" aria-pressed="false">إنشاء حساب جديد</button>
+          </div>
+
+          <form class="form-grid" data-form="login">
+            <div class="field">
+              <label for="loginEmail">البريد الجامعي</label>
+              <input class="input" id="loginEmail" name="email" type="email" autocomplete="username" placeholder="name@university.example" required>
+            </div>
+            <div class="field">
+              <label for="loginPassword">كلمة المرور</label>
+              <input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="6" required>
+              <p class="hint">6 أحرف على الأقل.</p>
+            </div>
+            <div class="field">
+              <label for="loginRole">نوع الحساب</label>
+              <select class="select" id="loginRole" name="role">
+                <option value="student">طالب</option>
+                <option value="lecturer">عضو هيئة تدريس</option>
+                <option value="admin">إدارة</option>
+              </select>
+              <p class="hint">في الوضع المتصل بقاعدة البيانات يُقرأ دورك تلقائياً من حسابك.</p>
+            </div>
+            <p class="form-status" data-form-status aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+            <div class="cluster" style="justify-content: space-between">
+              <a class="small" href="#forgot" data-action="forgot-password">نسيت كلمة المرور؟</a>
+              <a class="small" href="contact.html">تواصل مع الدعم</a>
+            </div>
+          </form>
+
+          <form class="form-grid" data-form="signup" hidden>
+            <div class="field">
+              <label for="regName">الاسم الكامل</label>
+              <input class="input" id="regName" name="full_name" type="text" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="regEmail">البريد الجامعي</label>
+                <input class="input" id="regEmail" name="email" type="email" autocomplete="email" placeholder="name@university.example" required>
+              </div>
+              <div class="field">
+                <label for="regUniId">الرقم الجامعي</label>
+                <input class="input" id="regUniId" name="university_id" type="text" maxlength="30" placeholder="MLS-2026-100">
+              </div>
+            </div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="regMajor">التخصص</label>
+                <input class="input" id="regMajor" name="major" type="text" value="هندسة البرمجيات" maxlength="60" required>
+              </div>
+              <div class="field">
+                <label for="regYear">السنة الدراسية</label>
+                <select class="select" id="regYear" name="academic_year">
+                  <option value="السنة الأولى">السنة الأولى</option>
+                  <option value="السنة الثانية">السنة الثانية</option>
+                  <option value="السنة الثالثة">السنة الثالثة</option>
+                  <option value="السنة الرابعة">السنة الرابعة</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="regRole">نوع الحساب</label>
+              <select class="select" id="regRole" name="role">
+                <option value="student">طالب</option>
+                <option value="lecturer">عضو هيئة تدريس</option>
+              </select>
+              <p class="hint">حسابات أعضاء هيئة التدريس تتطلب توثيق الإدارة قبل التفعيل.</p>
+            </div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="regPass">كلمة المرور</label>
+                <input class="input" id="regPass" name="password" type="password" autocomplete="new-password" minlength="6" required>
+              </div>
+              <div class="field">
+                <label for="regConfirm">تأكيد كلمة المرور</label>
+                <input class="input" id="regConfirm" name="confirm_password" type="password" autocomplete="new-password" minlength="6" required>
+              </div>
+            </div>
+            <p class="form-status" data-form-status aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-block">إنشاء حساب جديد</button>
+          </form>
+
+          <div data-demo-login-box>
+            <hr>
+            <h2>دخول سريع للعرض</h2>
+            <p class="hint">كل زر يفتح منطقة بعينها في وضع المعاينة المحلية.</p>
+            <div class="cluster">
+              <button type="button" class="btn btn-outline btn-sm" data-action="login-role" data-login-role="student">دخول كطالب</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="login-role" data-login-role="lecturer">دخول كعضو هيئة تدريس</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="login-role" data-login-role="admin">دخول كإدارة</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

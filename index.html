@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>الرئيسية · Modern Learning Skills</title>
+  <meta name="description" content="Modern Learning Skills: منصة جامعية تجمع الخدمات الدراسية في مكان واحد. نسخة تجريبية للعرض.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="public" data-page="index">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل القوائم والتفاعلات.</p></div></noscript>
+  <main id="main" tabindex="-1">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">منصة جامعية واحدة لكل خدماتك الدراسية</h1>
+          <p class="lead">تجمع المنصة الجداول والمقررات والتكاليف والدرجات ومجتمع الطلاب والمساعد الذكي والمفقودات، في مكان واحد للطلاب وأعضاء هيئة التدريس والإدارة.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="login.html">تسجيل الدخول</a>
+            <a class="btn btn-outline" href="#services">استكشف الخدمات</a>
+          </div>
+        </div>
+        <aside class="card hero-panel" aria-label="نظرة سريعة على المنصة">
+          <p class="notice notice-demo">هذه نسخة تجريبية للعرض. تسجيل الدخول محاكى، والبيانات كلها وهمية.</p>
+          <div class="stat-row">
+            <div><span class="stat-label">الطلاب</span><p class="item-title">المقررات والجداول والدرجات</p></div>
+            <div><span class="stat-label">أعضاء هيئة التدريس</span><p class="item-title">المواد والتكاليف والنتائج</p></div>
+            <div><span class="stat-label">الإدارة</span><p class="item-title">الحسابات والجداول والتقارير</p></div>
+            <div><span class="stat-label">الجميع</span><p class="item-title">الإعلانات والمجتمع والمساعدة</p></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="services-title">الخدمات</h2>
+          <p>كل خدمة تفتح صفحتها، وفيها بيانات تجريبية يمكنك تجربتها.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card"><h3>المقررات</h3><p>تفاصيل المقررات والمحاضرات والملفات والاختبارات القصيرة.</p><a class="card-link" href="courses.html">فتح المقررات</a></article>
+          <article class="card"><h3>الجداول والامتحانات</h3><p>مواعيد المحاضرات والشعب، وجدول الامتحانات القادمة.</p><a class="card-link" href="schedule.html">فتح الجداول</a></article>
+          <article class="card"><h3>التكليفات</h3><p>المواعيد وحالة كل تكليف، وتسليم الملفات.</p><a class="card-link" href="assignments.html">فتح التكليفات</a></article>
+          <article class="card"><h3>الدرجات والحضور</h3><p>درجات المقررات ونتائج الاختبارات ونسب الحضور.</p><a class="card-link" href="grades.html">فتح الدرجات</a></article>
+          <article class="card"><h3>مجتمع الطلاب</h3><p>مجموعات حسب الكلية والتخصص والسنة، وطلاب لديهم اهتمامات مشتركة.</p><a class="card-link" href="community.html">فتح المجتمع</a></article>
+          <article class="card"><h3>المساعد الذكي</h3><p>اسأل عن الامتحانات والمحاضرات والتكاليف والدرجات.</p><a class="card-link" href="assistant.html">فتح المساعد</a></article>
+          <article class="card"><h3>المفقودات</h3><p>أبلغ عن شيء فقدته أو وجدته، وتابع البلاغات.</p><a class="card-link" href="lost-found.html">فتح المفقودات</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="why-title">
+      <div class="container split">
+        <div>
+          <h2 id="why-title">لماذا Modern Learning Skills؟</h2>
+          <p class="lead">المعلومات الدراسية لا يجب أن تكون متفرقة بين المجموعات والصفحات. المنصة تعطي كل مستخدم مكاناً واحداً يبدأ منه.</p>
+        </div>
+        <ul class="list-plain card">
+          <li class="list-item"><span>الجداول والامتحانات والمواعيد في خط زمني واحد.</span></li>
+          <li class="list-item"><span>مواد كل مقرر مرتبة حسب المقرر والدكتور.</span></li>
+          <li class="list-item"><span>إعلانات وأسئلة للطلاب بحالة واضحة لكل سؤال.</span></li>
+          <li class="list-item"><span>متابعة الدرجات والحضور، مع توضيح المقررات التي تحتاج إلى تحسين.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ann-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ann-title">آخر الإعلانات (تجريبية)</h2>
+          <p>هذه إعلانات نموذجية، وليست إعلانات رسمية من أي جامعة.</p>
+        </div>
+        <ul class="announce-list">
+          <li class="announce">
+            <div class="announce-meta"><span class="badge badge-gold">تجريبي</span><span>نُشر في 25 نوفمبر 2026</span><span>قسم هندسة البرمجيات</span></div>
+            <h3>مواعيد امتحانات منتصف الفصل منشورة</h3>
+            <p>امتحان قواعد البيانات يوم الأحد 6 ديسمبر في القاعة أ من 9 إلى 11 صباحاً.</p>
+          </li>
+          <li class="announce">
+            <div class="announce-meta"><span class="badge badge-gold">تجريبي</span><span>نُشر في 24 نوفمبر 2026</span><span>مادة تطوير تطبيقات الويب</span></div>
+            <h3>موعد تسليم الصفحة الشخصية المتجاوبة 1 ديسمبر</h3>
+            <p>يتم التسليم من صفحة التكليفات، وتظهر حالة التسليم بعد الإرسال.</p>
+          </li>
+          <li class="announce">
+            <div class="announce-meta"><span class="badge badge-gold">تجريبي</span><span>نُشر في 22 نوفمبر 2026</span><span>المفقودات</span></div>
+            <h3>البلاغات عن المفقودات متاحة إلكترونياً</h3>
+            <p>أضف بلاغاً بالوصف والمكان، وتابع البلاغات الموجودة في الصفحة.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="start-title">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 id="start-title">ابدأ من دورك</h2>
+            <p>جرّب لوحة الطالب أو لوحة عضو هيئة التدريس أو لوحة الإدارة ببيانات تجريبية.</p>
+          </div>
+          <div class="cluster">
+            <a class="btn btn-accent" href="login.html">تسجيل الدخول</a>
+            <a class="btn btn-ghost" href="student-dashboard.html">لوحة الطالب</a>
+            <a class="btn btn-ghost" href="doctor-dashboard.html">لوحة عضو هيئة التدريس</a>
+            <a class="btn btn-ghost" href="admin-dashboard.html">لوحة الإدارة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>المفقودات · Modern Learning Skills</title>
+  <meta name="description" content="الإبلاغ عن الأشياء المفقودة والموجودة، مع توضيح لدور الذكاء الاصطناعي المستقبلي في المطابقة.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="student" data-page="lost-found">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل نماذج البلاغ والتصفية.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">بيانات تجريبية. البلاغات الجديدة تظهر في هذه الصفحة فقط ولا تُحفظ.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><a href="student-dashboard.html">لوحة الطالب</a></li><li aria-current="page">المفقودات</li></ol></nav>
+
+    <header class="page-head">
+      <h1>المفقودات</h1>
+      <p>أبلغ عن شيء فقدته أو وجدته. كل بلاغ يظهر في القائمة أدناه، ويتم تسليم الأشياء الموجودة في مكتب الاستقبال.</p>
+    </header>
+
+    <div class="split">
+      <section class="card" aria-labelledby="report-title">
+        <h2 id="report-title">أضف بلاغاً</h2>
+        <form class="form-grid" data-form="report">
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="lfType">نوع البلاغ</label>
+              <select class="select" id="lfType" name="type" required>
+                <option value="lost">فقدت شيئاً</option>
+                <option value="found">وجدت شيئاً</option>
+              </select>
+              <p class="hint">اختر "وجدت شيئاً" إذا كان معك شيء لا تعرف صاحبه.</p>
+            </div>
+            <div class="field">
+              <label for="lfItem">اسم الشيء</label>
+              <input class="input" id="lfItem" name="item" type="text" maxlength="60" placeholder="مثال: زجاجة مياه زرقاء" required>
+              <p class="hint">اكتب اسماً قصيراً يعرف به الشيء.</p>
+            </div>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="lfLocation">المكان</label>
+              <input class="input" id="lfLocation" name="location" type="text" maxlength="80" placeholder="مثال: مكتبة الدور الثاني" required>
+              <p class="hint">المكان الذي فقدت فيه الشيء أو وجدته.</p>
+            </div>
+            <div class="field">
+              <label for="lfDate">التاريخ</label>
+              <input class="input" id="lfDate" name="date" type="date" required>
+              <p class="hint">تاريخ الفقد أو العثور عليه.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="lfDesc">الوصف (اختياري)</label>
+            <textarea class="textarea" id="lfDesc" name="description" rows="3" maxlength="300" placeholder="اللون والحجم وأي علامة مميزة"></textarea>
+            <p class="hint">لا تكتب أرقام الهوية أو أي بيانات شخصية.</p>
+          </div>
+          <div class="cluster">
+            <button type="submit" class="btn btn-primary">إضافة البلاغ</button>
+            <button type="reset" class="btn btn-ghost">مسح النموذج</button>
+          </div>
+          <p class="form-status" data-form-status aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="ai-panel" aria-labelledby="ai-title">
+        <h2 id="ai-title">كيف يمكن للذكاء الاصطناعي أن يساعد لاحقاً؟</h2>
+        <ol>
+          <li>تُحوَّل صورة الشيء إلى خصائص بصرية، مثل الشكل واللون والملمس.</li>
+          <li>تُقارن هذه الخصائص مع صور البلاغات الأخرى.</li>
+          <li>تُرتَّب الاحتمالات حسب التشابه والمكان والتاريخ.</li>
+          <li>يراجع الموظف النتيجة ويتواصل مع صاحب الشيء. لا يُسلَّم أي شيء تلقائياً.</li>
+        </ol>
+        <p class="tiny"><strong>توضيح:</strong> المطابقة غير مفعّلة في هذه النسخة، والنسب التالية أمثلة فقط.</p>
+        <div class="match-row">
+          <div><span>زجاجة مياه زرقاء مقابل زجاجة موجودة</span><span class="badge badge-neutral">72% (مثال)</span></div>
+          <div class="progress" role="img" aria-label="تشابه تجريبي 72 بالمئة"><div class="progress-bar" style="--value: 72%"></div></div>
+        </div>
+        <div class="match-row">
+          <div><span>شمسية سوداء مقابل شمسية موجودة</span><span class="badge badge-neutral">58% (مثال)</span></div>
+          <div class="progress" role="img" aria-label="تشابه تجريبي 58 بالمئة"><div class="progress-bar is-mid" style="--value: 58%"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="block" aria-labelledby="reports-title">
+      <h2 id="reports-title">البلاغات الحالية</h2>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="lfSearch">ابحث في البلاغات</label>
+          <input class="input" id="lfSearch" type="search" placeholder="مثال: زجاجة، المكتبة، شمسية" data-filter-for="itemGrid" data-filter-type="text">
+          <p class="hint">يبحث في الاسم والمكان والوصف.</p>
+        </div>
+        <div class="field narrow">
+          <label for="lfTypeFilter">عرض</label>
+          <select class="select" id="lfTypeFilter" data-filter-for="itemGrid" data-filter-type="select" data-filter-attr="type">
+            <option value="all">كل البلاغات</option>
+            <option value="lost">المفقودات</option>
+            <option value="found">الموجودات</option>
+          </select>
+        </div>
+        <p class="result-count" data-filter-count="itemGrid" aria-live="polite"></p>
+      </div>
+
+      <div class="item-grid" id="itemGrid">
+        <article class="item-card" data-filter-item data-type="lost" data-search="زجاجة مياه زرقاء مكتبة الدور الثاني مفقود">
+          <div class="item-thumb">لا توجد صورة في هذا البلاغ</div>
+          <div class="item-body">
+            <span class="badge badge-warn">مفقود</span>
+            <h3>زجاجة مياه زرقاء</h3>
+            <p>زجاجة معدنية زرقاء بها خدش صغير قرب القاعدة.</p>
+            <div class="item-facts"><span>المكان: مكتبة الدور الثاني</span><span>تاريخ البلاغ: 24 نوفمبر 2026</span></div>
+          </div>
+        </article>
+        <article class="item-card" data-filter-item data-type="found" data-search="بطاقة طالب مدخل الكافتيريا موجود">
+          <div class="item-thumb">لا توجد صورة في هذا البلاغ</div>
+          <div class="item-body">
+            <span class="badge badge-ok">موجود</span>
+            <h3>بطاقة طالب</h3>
+            <p>وُجدت على طاولة قرب مدخل الكافتيريا. تُسلَّم في مكتب الاستقبال، والاسم مخفي في هذا العرض.</p>
+            <div class="item-facts"><span>المكان: مدخل الكافتيريا</span><span>تاريخ البلاغ: 25 نوفمبر 2026</span></div>
+          </div>
+        </article>
+        <article class="item-card" data-filter-item data-type="found" data-search="شمسية سوداء لوبي مبنى ب موجود">
+          <div class="item-thumb">لا توجد صورة في هذا البلاغ</div>
+          <div class="item-body">
+            <span class="badge badge-ok">موجود</span>
+            <h3>شمسية سوداء</h3>
+            <p>شمسية سوداء بمقبض خشبي، وُجدت في لوبي المبنى ب.</p>
+            <div class="item-facts"><span>المكان: لوبي مبنى ب</span><span>تاريخ البلاغ: 26 نوفمبر 2026</span></div>
+          </div>
+        </article>
+        <article class="item-card" data-filter-item data-type="lost" data-search="آلة حاسبة علمية القاعة ب-204 مفقود">
+          <div class="item-thumb">لا توجد صورة في هذا البلاغ</div>
+          <div class="item-body">
+            <span class="badge badge-warn">مفقود</span>
+            <h3>آلة حاسبة علمية</h3>
+            <p>آلة بزاوية مكسورة، ربما نُسيت بعد محاضرة تطوير تطبيقات الويب.</p>
+            <div class="item-facts"><span>المكان: القاعة ب-204</span><span>تاريخ البلاغ: 23 نوفمبر 2026</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-state" data-filter-empty="itemGrid" hidden>لا يوجد بلاغ يطابق البحث أو العرض المختار.</div>
+    </section>
+
+  </main>
+</body>
+</html>

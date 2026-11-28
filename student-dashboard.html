@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>لوحة الطالب · Modern Learning Skills</title>
+  <meta name="description" content="لوحة الطالب التجريبية: الحضور والمعدل والمقررات والمواعيد والتكليفات والإعلانات.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="student" data-page="student-dashboard">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل القائمة الجانبية.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">بيانات تجريبية. هذه ليست سجلات رسمية من أي جامعة.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li aria-current="page">لوحة الطالب</li></ol></nav>
+
+    <header class="page-head">
+      <h1>أهلاً يا عمر</h1>
+      <p>نظرة سريعة على فصلك الدراسي: حضورك، ومقرراتك، وأقرب المواعيد، وما ينتظر تسليمه.</p>
+    </header>
+
+    <div class="dash-grid">
+      <section class="panel" aria-labelledby="profile-title">
+        <div class="panel-head"><h2 id="profile-title">بيانات الطالب</h2><span class="badge badge-gold">تجريبي</span></div>
+        <div class="panel-body stack">
+          <div class="profile-row">
+            <span class="avatar" aria-hidden="true">ع خ</span>
+            <div>
+              <p class="item-title">عمر خليل</p>
+              <p class="item-meta">طالب هندسة برمجيات</p>
+            </div>
+          </div>
+          <dl class="dl">
+            <dt>الرقم الجامعي</dt><dd class="num">DEMO-2026-001</dd>
+            <dt>الكلية</dt><dd>كلية الحوسبة ونظم المعلومات</dd>
+            <dt>التخصص</dt><dd>هندسة البرمجيات</dd>
+            <dt>السنة الدراسية</dt><dd>السنة الثالثة</dd>
+            <dt>الفصل الدراسي</dt><dd>خريف 2026</dd>
+          </dl>
+        </div>
+      </section>
+
+      <div class="stack">
+        <div class="kpi-grid" aria-label="أرقام أساسية">
+          <article class="stat"><span class="stat-label">نسبة الحضور</span><span class="stat-value">86%</span><span class="stat-note">متوسط المقررات الأربعة</span></article>
+          <article class="stat"><span class="stat-label">المعدل التراكمي</span><span class="stat-value">3.41</span><span class="stat-note">من 4.00</span></article>
+          <article class="stat"><span class="stat-label">المقررات المسجلة</span><span class="stat-value">4</span><span class="stat-note">هذا الفصل</span></article>
+          <article class="stat"><span class="stat-label">تكليفات لم تُسلَّم</span><span class="stat-value">2</span><span class="stat-note">أحدها متأخر</span></article>
+        </div>
+        <section class="card" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">آخر اختبار قصير</h2>
+          <p class="notice notice-demo" id="lastQuiz">لم تؤدِّ أي اختبار قصير بعد. الاختبارات موجودة في صفحة المقررات.</p>
+          <div><a class="text-link" href="courses.html">افتح المقررات وابدأ اختباراً</a></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="enrolled-title">
+      <div class="panel-head"><h2 id="enrolled-title">المقررات المسجلة</h2><a class="text-link" href="courses.html">كل المقررات</a></div>
+      <ul class="list-plain">
+        <li class="list-item"><div><p class="item-title">تطوير تطبيقات الويب</p><p class="item-meta">د. رنا العتيبي · الأحد 9:00 – 10:30 ص · القاعة ب-204</p></div><a class="btn btn-outline btn-sm" href="courses.html">فتح المقرر</a></li>
+        <li class="list-item"><div><p class="item-title">قواعد البيانات</p><p class="item-meta">د. كريم ناصر · الاثنين 11:00 ص – 12:30 م · المعمل 3</p></div><a class="btn btn-outline btn-sm" href="courses.html">فتح المقرر</a></li>
+        <li class="list-item"><div><p class="item-title">تفاعل الإنسان مع الحاسب</p><p class="item-meta">د. منى صالح · الثلاثاء 1:00 – 2:30 م · الاستوديو 2</p></div><a class="btn btn-outline btn-sm" href="courses.html">فتح المقرر</a></li>
+        <li class="list-item"><div><p class="item-title">الاحتمالات والإحصاء</p><p class="item-meta">د. طارق حداد · الخميس 10:00 – 11:30 ص · القاعة أ-112</p></div><a class="btn btn-outline btn-sm" href="courses.html">فتح المقرر</a></li>
+      </ul>
+    </section>
+
+    <div class="dash-grid">
+      <section class="panel" aria-labelledby="upcoming-title">
+        <div class="panel-head"><h2 id="upcoming-title">المحاضرات والامتحانات القادمة</h2><a class="text-link" href="schedule.html">الجدول كامل</a></div>
+        <div class="panel-body flush">
+          <div class="schedule-item"><span class="time-chip">الأحد 29 نوفمبر · 9:00 – 10:30 ص</span><p class="item-title">تطوير تطبيقات الويب</p><p class="item-meta">محاضرة · القاعة ب-204</p></div>
+          <div class="schedule-item"><span class="time-chip">الاثنين 30 نوفمبر · 11:00 ص – 12:30 م</span><p class="item-title">قواعد البيانات</p><p class="item-meta">محاضرة · المعمل 3</p></div>
+          <div class="schedule-item"><span class="time-chip">الثلاثاء 1 ديسمبر · 1:00 – 2:30 م</span><p class="item-title">تفاعل الإنسان مع الحاسب</p><p class="item-meta">شعبة في الاستوديو 2</p></div>
+          <div class="schedule-item"><span class="time-chip">الأحد 6 ديسمبر · 9:00 – 11:00 ص</span><p class="item-title">امتحان منتصف الفصل: قواعد البيانات</p><p class="item-meta">امتحان · القاعة أ</p></div>
+          <div class="schedule-item"><span class="time-chip">الأربعاء 9 ديسمبر · 9:00 – 11:00 ص</span><p class="item-title">امتحان نهائي: الاحتمالات والإحصاء</p><p class="item-meta">امتحان · القاعة ب</p></div>
+        </div>
+      </section>
+
+      <div class="stack">
+        <section class="panel" aria-labelledby="pending-title">
+          <div class="panel-head"><h2 id="pending-title">التكليفات المعلقة</h2><a class="text-link" href="assignments.html">كل التكليفات</a></div>
+          <ul class="list-plain">
+            <li class="list-item"><div><p class="item-title">صفحة شخصية متجاوبة</p><p class="item-meta">تطوير تطبيقات الويب · الموعد: 1 ديسمبر 2026</p></div><span class="badge badge-warn">لم تُسلَّم</span></li>
+            <li class="list-item"><div><p class="item-title">تمارين الإحصاء الوصفي</p><p class="item-meta">الاحتمالات والإحصاء · الموعد: 18 نوفمبر 2026</p></div><span class="badge badge-bad">متأخر</span></li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="ann-title">
+          <div class="panel-head"><h2 id="ann-title">الإعلانات</h2><span class="badge badge-gold">تجريبي</span></div>
+          <ul class="list-plain">
+            <li class="list-item"><div><p class="item-title">مواعيد امتحانات منتصف الفصل منشورة</p><p class="item-meta">قسم هندسة البرمجيات · 25 نوفمبر 2026</p></div></li>
+            <li class="list-item"><div><p class="item-title">موعد تسليم الصفحة الشخصية 1 ديسمبر</p><p class="item-meta">تطوير تطبيقات الويب · 24 نوفمبر 2026</p></div></li>
+            <li class="list-item"><div><p class="item-title">البلاغات عن المفقودات متاحة إلكترونياً</p><p class="item-meta">المفقودات · 22 نوفمبر 2026</p></div></li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="progress-title">
+          <div class="panel-head"><h2 id="progress-title">التقدم الأكاديمي</h2></div>
+          <div class="panel-body stack">
+            <div>
+              <p class="small"><strong>الساعات المعتمدة:</strong> 62 من 120 (تجريبي)</p>
+              <div class="progress" role="img" aria-label="62 ساعة من 120 ساعة"><div class="progress-bar" style="--value: 52%"></div></div>
+            </div>
+            <div>
+              <p class="small"><strong>تطوير تطبيقات الويب:</strong> 86</p>
+              <div class="progress" role="img" aria-label="تطوير تطبيقات الويب 86 من 100"><div class="progress-bar" style="--value: 86%"></div></div>
+            </div>
+            <div>
+              <p class="small"><strong>الاحتمالات والإحصاء:</strong> 64 (يحتاج إلى تحسين)</p>
+              <div class="progress" role="img" aria-label="الاحتمالات والإحصاء 64 من 100"><div class="progress-bar is-low" style="--value: 64%"></div></div>
+            </div>
+            <div>
+              <p class="small"><strong>ما يحتاج إلى تحسين</strong></p>
+              <ul class="small">
+                <li>الاحتمالات والإحصاء: حل تمارين الاحتمالات، وتسليم تمارين الإحصاء الوصفي.</li>
+                <li>قواعد البيانات: تدريبات التطبيع، فقد حصلت على 70% في اختبار سابق.</li>
+              </ul>
+              <a class="text-link" href="grades.html">الدرجات والحضور كاملة</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

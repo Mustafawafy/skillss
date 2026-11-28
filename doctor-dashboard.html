@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>لوحة عضو هيئة التدريس · Modern Learning Skills</title>
+  <meta name="description" content="لوحة عضو هيئة التدريس التجريبية: المقرر والطلاب والمواد والتكاليف والنتائج والأسئلة.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="lecturer" data-page="doctor-dashboard">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل الإجراءات والنماذج.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">بيانات تجريبية لعضو هيئة التدريس د. رنا العتيبي. ليست سجلات رسمية.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li>منطقة عضو هيئة التدريس</li><li aria-current="page">لوحة عضو هيئة التدريس</li></ol></nav>
+
+    <header class="page-head">
+      <h1>لوحة عضو هيئة التدريس</h1>
+      <p>من هنا تتابع مقررك: الطلاب المسجلون، ورفع المواد، والتكاليف، ومراجعة النتائج، والرد على أسئلة الطلاب. كل زر يُحدّث الصفحة مباشرة.</p>
+    </header>
+
+    <section id="overview" class="block" aria-labelledby="overview-title">
+      <h2 id="overview-title">نظرة عامة</h2>
+      <div class="kpi-grid">
+        <article class="stat"><span class="stat-label">المقرر الذي أدرّسه</span><span class="stat-value">1</span><span class="stat-note">تطوير تطبيقات الويب</span></article>
+        <article class="stat"><span class="stat-label">الطلاب المسجلون</span><span class="stat-value">31</span><span class="stat-note">في المقرر (تجريبي)</span></article>
+        <article class="stat"><span class="stat-label">نتائج تحتاج إلى مراجعة</span><span class="stat-value" data-count="review">2</span><span class="stat-note">تتحدث عند الحفظ</span></article>
+        <article class="stat"><span class="stat-label">أسئلة بلا رد</span><span class="stat-value" data-count="unanswered">2</span><span class="stat-note">تتحدث عند الرد</span></article>
+      </div>
+    </section>
+
+    <section id="courses" class="block" aria-labelledby="courses-title">
+      <h2 id="courses-title">المقرر والشعب</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">المقرر والشعبة التي تدرّسها</caption>
+          <thead><tr><th scope="col">المقرر</th><th scope="col">الموعد</th><th scope="col">المكان</th><th scope="col" class="num">عدد الطلاب</th><th scope="col" class="num">تكليفات مفتوحة</th></tr></thead>
+          <tbody>
+            <tr><td><strong>تطوير تطبيقات الويب</strong></td><td>الأحد 9:00 – 10:30 ص</td><td>القاعة ب-204</td><td class="num">31</td><td class="num">1</td></tr>
+            <tr><td>شعبة تطوير تطبيقات الويب (الشعبة 2)</td><td>الأربعاء 12:00 – 1:30 م</td><td>المعمل 1</td><td class="num">14</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="students" class="block" aria-labelledby="students-title">
+      <h2 id="students-title">الطلاب المسجلون</h2>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="enrolSearch">ابحث باسم الطالب أو رقمه الجامعي</label>
+          <input class="input" id="enrolSearch" type="search" placeholder="مثال: عمر خليل أو DEMO-2026" data-filter-for="enrolledRows" data-filter-type="text">
+          <p class="hint">"عرض" يفتح ملخص الطالب في هذا المقرر. "رسالة" يفتح نموذجاً لمراسلته.</p>
+        </div>
+        <p class="result-count" data-filter-count="enrolledRows" aria-live="polite"></p>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">أمثلة على الطلاب المسجلين في المقرر</caption>
+          <thead><tr><th scope="col">الطالب</th><th scope="col">الرقم الجامعي</th><th scope="col" class="num">الحضور</th><th scope="col" class="num">المعدل</th><th scope="col">الحالة</th><th scope="col">الإجراءات</th></tr></thead>
+          <tbody id="enrolledRows">
+            <tr data-filter-item data-search="عمر خليل DEMO-2026-001 هندسة البرمجيات">
+              <td><div class="cell-stack"><strong>عمر خليل</strong><span class="cell-sub">هندسة البرمجيات</span></div></td>
+              <td class="num">DEMO-2026-001</td><td class="num">95%</td><td class="num">86</td>
+              <td><span class="badge badge-ok">على المسار</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="details" data-title="عمر خليل" data-intro="بيانات تجريبية للمتابعة فقط." data-rows='[["الرقم الجامعي","DEMO-2026-001"],["التخصص","هندسة البرمجيات"],["الحضور في المقرر","95%"],["المعدل في المقرر","86"]]'>عرض</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="contact-student" data-name="عمر خليل">رسالة</button>
+                <span data-contact-badge></span>
+              </div></td>
+            </tr>
+            <tr data-filter-item data-search="سارة محمود DEMO-2026-002 هندسة البرمجيات">
+              <td><div class="cell-stack"><strong>سارة محمود</strong><span class="cell-sub">هندسة البرمجيات</span></div></td>
+              <td class="num">DEMO-2026-002</td><td class="num">92%</td><td class="num">91</td>
+              <td><span class="badge badge-ok">على المسار</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="details" data-title="سارة محمود" data-intro="بيانات تجريبية للمتابعة فقط." data-rows='[["الرقم الجامعي","DEMO-2026-002"],["التخصص","هندسة البرمجيات"],["الحضور في المقرر","92%"],["المعدل في المقرر","91"]]'>عرض</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="contact-student" data-name="سارة محمود">رسالة</button>
+                <span data-contact-badge></span>
+              </div></td>
+            </tr>
+            <tr data-filter-item data-search="مريم حسن DEMO-2026-031 هندسة البرمجيات">
+              <td><div class="cell-stack"><strong>مريم حسن</strong><span class="cell-sub">هندسة البرمجيات</span></div></td>
+              <td class="num">DEMO-2026-031</td><td class="num">90%</td><td class="num">84</td>
+              <td><span class="badge badge-ok">على المسار</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="details" data-title="مريم حسن" data-intro="بيانات تجريبية للمتابعة فقط." data-rows='[["الرقم الجامعي","DEMO-2026-031"],["التخصص","هندسة البرمجيات"],["الحضور في المقرر","90%"],["المعدل في المقرر","84"]]'>عرض</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="contact-student" data-name="مريم حسن">رسالة</button>
+                <span data-contact-badge></span>
+              </div></td>
+            </tr>
+            <tr data-filter-item data-search="خالد عمر DEMO-2026-052 نظم المعلومات يحتاج متابعة">
+              <td><div class="cell-stack"><strong>خالد عمر</strong><span class="cell-sub">نظم المعلومات</span></div></td>
+              <td class="num">DEMO-2026-052</td><td class="num">88%</td><td class="num">76</td>
+              <td><span class="badge badge-warn">يحتاج متابعة</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="details" data-title="خالد عمر" data-intro="بيانات تجريبية للمتابعة فقط." data-rows='[["الرقم الجامعي","DEMO-2026-052"],["التخصص","نظم المعلومات"],["الحضور في المقرر","88%"],["المعدل في المقرر","76"]]'>عرض</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="contact-student" data-name="خالد عمر">رسالة</button>
+                <span data-contact-badge></span>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-state" data-filter-empty="enrolledRows" hidden>لا يوجد طالب يطابق البحث.</div>
+    </section>
+
+    <section id="materials" class="block" aria-labelledby="materials-title">
+      <h2 id="materials-title">رفع المواد</h2>
+      <div class="dash-grid equal">
+        <section class="panel" aria-labelledby="upload-title">
+          <div class="panel-head"><h3 id="upload-title">مادة جديدة</h3></div>
+          <div class="panel-body">
+            <form class="form-grid" data-form="material">
+              <div class="field">
+                <label for="matCourse">المقرر أو الشعبة</label>
+                <select class="select" id="matCourse" name="course">
+                  <option>تطوير تطبيقات الويب</option>
+                  <option>شعبة تطوير تطبيقات الويب (الشعبة 2)</option>
+                </select>
+                <p class="hint">اختر المجموعة التي ستصلها المادة.</p>
+              </div>
+              <div class="field">
+                <label for="matTitle">عنوان المادة</label>
+                <input class="input" id="matTitle" name="title" type="text" maxlength="80" placeholder="مثال: الأسبوع 6: الجداول المرنة" required>
+              </div>
+              <div class="field">
+                <span class="label" id="matFileLabel">الملف</span>
+                <label class="file-pick">
+                  <span>اختر ملفاً</span>
+                  <span class="file-name" data-file-name>لم يُختر ملف</span>
+                  <input type="file" aria-labelledby="matFileLabel">
+                </label>
+                <p class="hint">PDF أو عرض تقديمي أو فيديو. الملف لا يُرفع فعلاً في هذه النسخة.</p>
+              </div>
+              <button type="submit" class="btn btn-primary">رفع المادة</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="uploaded-title">
+          <div class="panel-head"><h3 id="uploaded-title">المواد المرفوعة</h3></div>
+          <ul class="list-plain" id="materialsList">
+            <li class="list-item"><div><p class="item-title">الأسبوع 5: تخطيط الصفحات المتجاوبة</p><p class="item-meta">تطوير تطبيقات الويب · PDF · 24 نوفمبر 2026</p></div></li>
+            <li class="list-item"><div><p class="item-title">ملفات تمارين المعمل 4</p><p class="item-meta">تطوير تطبيقات الويب · ZIP · 20 نوفمبر 2026</p></div></li>
+            <li class="list-item"><div><p class="item-title">قالب الصفحة الشخصية</p><p class="item-meta">تطوير تطبيقات الويب · HTML · 18 نوفمبر 2026</p></div></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="assignments" class="block" aria-labelledby="assignments-title">
+      <h2 id="assignments-title">التكاليف والمواعيد</h2>
+      <div class="dash-grid equal">
+        <section class="panel" aria-labelledby="create-title">
+          <div class="panel-head"><h3 id="create-title">تكليف جديد</h3></div>
+          <div class="panel-body">
+            <form class="form-grid" data-form="assignment">
+              <div class="field">
+                <label for="asCourse">المقرر أو الشعبة</label>
+                <select class="select" id="asCourse" name="course">
+                  <option>تطوير تطبيقات الويب</option>
+                  <option>شعبة تطوير تطبيقات الويب (الشعبة 2)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="asTitle">عنوان التكليف</label>
+                <input class="input" id="asTitle" name="title" type="text" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="asDesc">وصف التكليف</label>
+                <textarea class="textarea" id="asDesc" name="description" rows="3" maxlength="400" placeholder="ما المطلوب من الطالب بالضبط؟"></textarea>
+              </div>
+              <div class="field">
+                <label for="asDue">آخر موعد للتسليم</label>
+                <input class="input" id="asDue" name="deadline" type="date" required>
+              </div>
+              <button type="submit" class="btn btn-primary">نشر التكليف</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="deadlines-title">
+          <div class="panel-head"><h3 id="deadlines-title">المواعيد الحالية</h3></div>
+          <div class="table-wrap">
+            <table class="table">
+              <caption class="sr-only">المواعيد والتسليمات الحالية</caption>
+              <thead><tr><th scope="col">التكليف</th><th scope="col">المقرر</th><th scope="col">الموعد</th><th scope="col">التسليمات</th></tr></thead>
+              <tbody id="deadlinesTable">
+                <tr><td>الصفحة الشخصية المتجاوبة</td><td>تطوير تطبيقات الويب</td><td>1 ديسمبر 2026</td><td>19 من 31 (تجريبي)</td></tr>
+                <tr><td>مشروع الواجهة الأولى</td><td>تطوير تطبيقات الويب</td><td>15 ديسمبر 2026</td><td>0 من 31 (تجريبي)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="announcements" class="block" aria-labelledby="announce-title">
+      <h2 id="announce-title">الإعلانات</h2>
+      <div class="dash-grid equal">
+        <section class="panel" aria-labelledby="post-title">
+          <div class="panel-head"><h3 id="post-title">إعلان جديد</h3></div>
+          <div class="panel-body">
+            <form class="form-grid" data-form="announcement" data-target="announceList">
+              <div class="field">
+                <label for="anTitle">عنوان الإعلان</label>
+                <input class="input" id="anTitle" name="title" type="text" maxlength="90" required>
+              </div>
+              <div class="field">
+                <label for="anDetail">نص الإعلان</label>
+                <textarea class="textarea" id="anDetail" name="detail" rows="3" maxlength="400" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">نشر الإعلان</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="posted-title">
+          <div class="panel-head"><h3 id="posted-title">إعلانات منشورة</h3></div>
+          <ul class="list-plain" id="announceList">
+            <li class="list-item"><div><p class="item-title">تأجيل جلسة المعمل إلى الساعة 1:00 ظهراً</p><p class="item-meta">شعبة الأربعاء · 25 نوفمبر 2026</p></div></li>
+            <li class="list-item"><div><p class="item-title">ملفات الأسبوع الخامس متاحة الآن</p><p class="item-meta">تطوير تطبيقات الويب · 24 نوفمبر 2026</p></div></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="results" class="block" aria-labelledby="results-title">
+      <h2 id="results-title">مراجعة النتائج</h2>
+      <p class="muted">"مراجعة" تفتح الدرجة والملاحظات، و"نشر الدرجة" يطلب تأكيداً قبل الإرسال للطالب.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">نتائج الطلاب التي تحتاج إلى مراجعة</caption>
+          <thead><tr><th scope="col">الطالب</th><th scope="col">التكليف أو الاختبار</th><th scope="col" class="num">الدرجة</th><th scope="col">الحالة</th><th scope="col">الإجراءات</th></tr></thead>
+          <tbody>
+            <tr data-review-row data-student="مريم حسن" data-assessment="الصفحة الشخصية المتجاوبة" data-score="84" data-status="pending">
+              <td>مريم حسن</td><td>الصفحة الشخصية المتجاوبة</td>
+              <td class="num"><span data-score-cell>84</span></td>
+              <td><span class="badge badge-warn" data-status-badge>بحاجة إلى مراجعة</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="review">مراجعة</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="publish-grade">نشر الدرجة</button>
+              </div></td>
+            </tr>
+            <tr data-review-row data-student="خالد عمر" data-assessment="الصفحة الشخصية المتجاوبة" data-score="76" data-status="pending">
+              <td>خالد عمر</td><td>الصفحة الشخصية المتجاوبة</td>
+              <td class="num"><span data-score-cell>76</span></td>
+              <td><span class="badge badge-warn" data-status-badge>بحاجة إلى مراجعة</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="review">مراجعة</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="publish-grade">نشر الدرجة</button>
+              </div></td>
+            </tr>
+            <tr data-review-row data-student="سارة محمود" data-assessment="اختبار قصير: لغات الويب الأساسية" data-score="91" data-status="published">
+              <td>سارة محمود</td><td>اختبار قصير: لغات الويب الأساسية</td>
+              <td class="num"><span data-score-cell>91</span></td>
+              <td><span class="badge badge-ok" data-status-badge>منشورة</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="review">مراجعة</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="publish-grade" disabled>منشورة</button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="questions" class="block" aria-labelledby="questions-title">
+      <h2 id="questions-title">أسئلة الطلاب</h2>
+      <p class="muted">"رد" يفتح نموذجاً، ويظهر الرد تحت السؤال. "تعليم كمُجاب" يغيّر الحالة دون رد.</p>
+      <ul class="list-plain card" style="padding: 0">
+        <li class="list-item" data-question-id="q1" data-status="open">
+          <div><p class="item-title">كيف أعيد تسليم الصفحة الشخصية بعد التعديل؟</p><p class="item-meta">سارة محمود · تطوير تطبيقات الويب · أُرسل في 26 نوفمبر 2026</p></div>
+          <div class="item-actions">
+            <span class="badge badge-warn" data-status-badge>بدون رد</span>
+            <button type="button" class="btn btn-primary btn-sm" data-action="reply">رد</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="mark-answered">تعليم كمُجاب</button>
+          </div>
+        </li>
+        <li class="list-item" data-question-id="q2" data-status="answered">
+          <div><p class="item-title">هل يمكن أن تحتوي الصفحة على قسم للمشاريع فقط؟</p><p class="item-meta">خالد عمر · أُرسل في 24 نوفمبر 2026</p>
+            <div class="reply-box">ردّ سابق: نعم، ويُفضَّل أن يكون القسم واضحاً على الهاتف.</div>
+          </div>
+          <div class="item-actions">
+            <span class="badge badge-ok" data-status-badge>تم الرد</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="reply">رد جديد</button>
+          </div>
+        </li>
+        <li class="list-item" data-question-id="q3" data-status="open">
+          <div><p class="item-title">متى موعد محاضرة الأسبوع القادم؟</p><p class="item-meta">عمر خليل · أُرسل في 27 نوفمبر 2026</p></div>
+          <div class="item-actions">
+            <span class="badge badge-warn" data-status-badge>بدون رد</span>
+            <button type="button" class="btn btn-primary btn-sm" data-action="reply">رد</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="mark-answered">تعليم كمُجاب</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>الدرجات والحضور · Modern Learning Skills</title>
+  <meta name="description" content="درجات المقررات ونتائج الاختبارات القصيرة ونسب الحضور، مع ما يحتاج إلى تحسين.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="student" data-page="grades">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل القائمة.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">بيانات تجريبية. ليست درجات رسمية من أي جامعة.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><a href="student-dashboard.html">لوحة الطالب</a></li><li aria-current="page">الدرجات والحضور</li></ol></nav>
+
+    <header class="page-head">
+      <h1>الدرجات والحضور</h1>
+      <p>درجات كل مقرر، ونتائج الاختبارات القصيرة (تظهر هنا فور تسليمها من صفحة المقررات)، ونسب الحضور، وما يحتاج إلى تحسين.</p>
+    </header>
+
+    <div class="kpi-grid" aria-label="ملخص">
+      <article class="stat"><span class="stat-label">المعدل التراكمي</span><span class="stat-value">3.41</span><span class="stat-note">من 4.00 (تجريبي)</span></article>
+      <article class="stat"><span class="stat-label">نسبة الحضور العامة</span><span class="stat-value">86%</span><span class="stat-note">متوسط المقررات</span></article>
+      <article class="stat"><span class="stat-label">مقرر يحتاج إلى تحسين</span><span class="stat-value">1</span><span class="stat-note">الاحتمالات والإحصاء</span></article>
+    </div>
+
+    <div class="dash-grid">
+      <section class="panel" aria-labelledby="course-grades-title">
+        <div class="panel-head"><h2 id="course-grades-title">درجات المقررات</h2></div>
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="sr-only">درجات المقررات التجريبية</caption>
+            <thead><tr><th scope="col">المادة</th><th scope="col" class="num">التكليفات</th><th scope="col" class="num">الاختبارات</th><th scope="col" class="num">النهائي</th><th scope="col" class="num">الحضور</th><th scope="col">الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>تطوير تطبيقات الويب</td><td class="num">84</td><td class="num">88</td><td class="num">86</td><td class="num">95%</td><td><span class="badge badge-ok">على المسار</span></td></tr>
+              <tr><td>قواعد البيانات</td><td class="num">80</td><td class="num">76</td><td class="num">78</td><td class="num">88%</td><td><span class="badge badge-warn">يحتاج متابعة</span></td></tr>
+              <tr><td>تفاعل الإنسان مع الحاسب</td><td class="num">88</td><td class="num">93</td><td class="num">91</td><td class="num">90%</td><td><span class="badge badge-ok">على المسار</span></td></tr>
+              <tr><td>الاحتمالات والإحصاء</td><td class="num">58</td><td class="num">64</td><td class="num">64</td><td class="num">72%</td><td><span class="badge badge-bad">يحتاج إلى تحسين</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="improve-title">
+          <h2 id="improve-title">ما يحتاج إلى تحسين</h2>
+          <p><strong>الاحتمالات والإحصاء:</strong> الدرجة 64، وآخر اختبار 60، والتكليف متأخر، ونسبة الحضور 72%.</p>
+          <p><strong>قواعد البيانات:</strong> نتيجة الاختبار الثاني 70%، والمطلوب تدريب إضافي على التطبيع.</p>
+          <div class="cluster">
+            <a class="btn btn-outline btn-sm" href="assignments.html">فتح التكليف المتأخر</a>
+            <button type="button" class="btn btn-primary btn-sm" data-action="study-plan">طلب خطة مذاكرة</button>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="attend-title">
+          <div class="panel-head"><h2 id="attend-title">الحضور حسب المادة</h2></div>
+          <div class="panel-body stack">
+            <div><p class="small"><strong>تطوير تطبيقات الويب:</strong> 95%</p><div class="progress" role="img" aria-label="الحضور 95 بالمئة"><div class="progress-bar" style="--value: 95%"></div></div></div>
+            <div><p class="small"><strong>قواعد البيانات:</strong> 88%</p><div class="progress" role="img" aria-label="الحضور 88 بالمئة"><div class="progress-bar" style="--value: 88%"></div></div></div>
+            <div><p class="small"><strong>تفاعل الإنسان مع الحاسب:</strong> 90%</p><div class="progress" role="img" aria-label="الحضور 90 بالمئة"><div class="progress-bar" style="--value: 90%"></div></div></div>
+            <div><p class="small"><strong>الاحتمالات والإحصاء:</strong> 72%، أقل من 80% فتظهر للمراجعة</p><div class="progress" role="img" aria-label="الحضور 72 بالمئة"><div class="progress-bar is-low" style="--value: 72%"></div></div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="dash-grid equal">
+      <section class="panel" aria-labelledby="quiz-title">
+        <div class="panel-head"><h2 id="quiz-title">نتائج الاختبارات القصيرة</h2></div>
+        <p class="hint" style="padding: 12px 20px 0">الاختبارات التي تؤديها من صفحة المقررات تظهر في أعلى هذه القائمة مع كلمة "جديد".</p>
+        <ul class="list-plain" id="quizList">
+          <li class="list-item"><div><p class="item-title">اختبار 2: HTTP والنماذج</p><p class="item-meta">تطوير تطبيقات الويب</p></div><span class="badge badge-ok">86%</span></li>
+          <li class="list-item"><div><p class="item-title">اختبار 3: أوامر SQL</p><p class="item-meta">قواعد البيانات</p></div><span class="badge badge-ok">82%</span></li>
+          <li class="list-item"><div><p class="item-title">اختبار 2: العلاقات بين الجداول</p><p class="item-meta">قواعد البيانات</p></div><span class="badge badge-warn">70%</span></li>
+          <li class="list-item"><div><p class="item-title">اختبار 2: مبادئ التصميم</p><p class="item-meta">تفاعل الإنسان مع الحاسب</p></div><span class="badge badge-ok">93%</span></li>
+          <li class="list-item"><div><p class="item-title">اختبار 2: الاحتمالات</p><p class="item-meta">الاحتمالات والإحصاء</p></div><span class="badge badge-bad">68%</span></li>
+          <li class="list-item"><div><p class="item-title">اختبار 3: التوزيعات</p><p class="item-meta">الاحتمالات والإحصاء</p></div><span class="badge badge-bad">60%</span></li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="assign-grades-title">
+        <div class="panel-head"><h2 id="assign-grades-title">درجات التكليفات</h2></div>
+        <ul class="list-plain">
+          <li class="list-item"><div><p class="item-title">بطاقات شخصيات المستخدمين</p><p class="item-meta">تفاعل الإنسان مع الحاسب</p></div><span class="badge badge-info">88 من 100</span></li>
+          <li class="list-item"><div><p class="item-title">مخطط ER لنظام عيادة</p><p class="item-meta">قواعد البيانات</p></div><span class="badge badge-neutral">بانتظار التقييم</span></li>
+          <li class="list-item"><div><p class="item-title">صفحة شخصية متجاوبة</p><p class="item-meta">تطوير تطبيقات الويب</p></div><span class="badge badge-warn">لم تُسلَّم</span></li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+</body>
+</html>

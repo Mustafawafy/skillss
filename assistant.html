@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>المساعد الذكي · Modern Learning Skills</title>
+  <meta name="description" content="مساعد تجريبي يجيب عن الامتحانات والمحاضرات والتكاليف والدرجات.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="student" data-page="assistant">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل المحادثة.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">ردود تجريبية. لا يوجد ذكاء اصطناعي متصل بهذه النسخة.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><a href="student-dashboard.html">لوحة الطالب</a></li><li aria-current="page">المساعد الذكي</li></ol></nav>
+
+    <header class="page-head">
+      <h1>المساعد الذكي</h1>
+      <p>اكتب سؤالك أو اضغط على أحد الاقتراحات. المساعد يبحث عن كلمات في سؤالك ويعرض ردّاً من البيانات التجريبية.</p>
+    </header>
+
+    <div class="chat-layout">
+      <section class="card chat-panel" aria-labelledby="chat-title">
+        <div class="panel-head">
+          <h2 id="chat-title">المحادثة</h2>
+          <span class="badge badge-gold">تجريبي</span>
+        </div>
+        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="المحادثة مع المساعد"></div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <label class="sr-only" for="chatInput">اكتب سؤالك</label>
+          <input class="input" id="chatInput" type="text" maxlength="200" placeholder="مثال: متى امتحان قواعد البيانات؟" required>
+          <button type="submit" class="btn btn-primary">إرسال</button>
+        </form>
+      </section>
+
+      <aside class="stack" aria-label="اقتراحات وأمثلة">
+        <section class="card">
+          <h2>جرّب سؤالاً جاهزاً</h2>
+          <p class="hint">اضغط على أي اقتراح ليُرسل إلى المحادثة.</p>
+          <div class="suggest">
+            <button type="button" class="chip-btn" data-suggest="متى امتحان قواعد البيانات؟">موعد الامتحان</button>
+            <button type="button" class="chip-btn" data-suggest="أين محاضرة تفاعل الإنسان مع الحاسب؟">مكان المحاضرة</button>
+            <button type="button" class="chip-btn" data-suggest="ما التكاليف القريبة؟">التكاليف</button>
+            <button type="button" class="chip-btn" data-suggest="أين مواد المقررات؟">مواد المقررات</button>
+            <button type="button" class="chip-btn" data-suggest="ما هو موعد شعبة تطوير تطبيقات الويب؟">مواعيد الشعب</button>
+            <button type="button" class="chip-btn" data-suggest="كم درجتي في المقررات؟">الدرجات</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>أمثلة على محادثة</h2>
+          <dl class="stack small">
+            <div><dt class="item-title">أنت: متى امتحان قواعد البيانات؟</dt><dd class="muted">المساعد: الأحد 6 ديسمبر 2026 من 9 إلى 11 صباحاً في القاعة أ (تجريبي).</dd></div>
+            <div><dt class="item-title">أنت: أين محاضرة تفاعل الإنسان مع الحاسب؟</dt><dd class="muted">المساعد: الثلاثاء من 1 إلى 2:30 ظهراً في الاستوديو 2 (تجريبي).</dd></div>
+            <div><dt class="item-title">أنت: ما التكاليف القريبة؟</dt><dd class="muted">المساعد: صفحة شخصية متجاوبة، موعدها 1 ديسمبر 2026 (تجريبي).</dd></div>
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>كيف سيعمل المساعد الحقيقي؟</h2>
+          <ul class="list-plain small">
+            <li class="list-item"><span>يجيب من مصادر الجامعة المعتمدة فقط، مثل الجداول وصفحات المقررات.</span></li>
+            <li class="list-item"><span>يذكر المصدر والتاريخ مع كل إجابة.</span></li>
+            <li class="list-item"><span>إذا لم يعرف الإجابة يحوّلك إلى الجهة المختصة.</span></li>
+            <li class="list-item"><span>لا يحفظ بياناتك الشخصية داخل المحادثة.</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+  </main>
+</body>
+</html>

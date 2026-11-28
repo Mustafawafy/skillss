@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>اتصل بنا · Modern Learning Skills</title>
+  <meta name="description" content="بيانات الدعم واستمارة استفسار تجريبية لمنصة Modern Learning Skills.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="public" data-page="contact">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل القوائم والتفاعلات.</p></div></noscript>
+  <main id="main" tabindex="-1">
+
+    <section class="section" aria-labelledby="contact-title">
+      <div class="container stack">
+        <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li aria-current="page">اتصل بنا</li></ol></nav>
+        <div class="section-head">
+          <h1 id="contact-title">اتصل بنا</h1>
+          <p class="lead">لأي استفسار عن المنصة أو عن حسابك التجريبي، أرسل رسالتك أو استخدم بيانات الدعم التالية.</p>
+        </div>
+
+        <div class="split">
+          <div class="stack">
+            <article class="card">
+              <h2>الدعم الفني</h2>
+              <p>للمشاكل في الدخول أو في عرض الجداول والصفحات.</p>
+              <div class="cluster">
+                <span class="num">support@example.edu</span>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="copy" data-copy="support@example.edu">نسخ البريد</button>
+              </div>
+              <p class="tiny muted">بريد تجريبي للعرض فقط، وليس بريداً حقيقياً.</p>
+            </article>
+            <article class="card">
+              <h2>ساعات العمل</h2>
+              <p>من الأحد إلى الخميس، من 9 صباحاً إلى 3 عصراً. بيانات تجريبية.</p>
+            </article>
+            <article class="card">
+              <h2>المكان</h2>
+              <p>مبنى خدمات الطلاب، الدور الأرضي، مكتب المساعدة. بيانات تجريبية.</p>
+            </article>
+          </div>
+
+          <article class="card">
+            <h2>أرسل استفساراً</h2>
+            <p class="hint">الاسم والبريد لنعرف من أنت، والموضوع لنوجّه رسالتك إلى القسم المناسب، والرسالة هي تفاصيل استفسارك.</p>
+            <form class="form-grid" data-form="contact">
+              <div class="form-grid cols-2">
+                <div class="field">
+                  <label for="cName">الاسم الكامل</label>
+                  <input class="input" id="cName" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="cEmail">البريد الجامعي</label>
+                  <input class="input" id="cEmail" name="email" type="email" autocomplete="email" placeholder="name@university.example" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cTopic">الموضوع</label>
+                <select class="select" id="cTopic" name="topic" required>
+                  <option value="">اختر الموضوع</option>
+                  <option>تسجيل الدخول والحساب</option>
+                  <option>الجداول والامتحانات</option>
+                  <option>المقررات والمواد</option>
+                  <option>المفقودات</option>
+                  <option>مشكلة تقنية</option>
+                  <option>استفسار عام</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cMessage">الرسالة</label>
+                <textarea class="textarea" id="cMessage" name="message" rows="5" maxlength="800" required></textarea>
+                <p class="hint">لا تكتب كلمة المرور أو الأرقام الشخصية في الرسالة.</p>
+              </div>
+              <div class="cluster">
+                <button type="submit" class="btn btn-primary">إرسال الاستفسار</button>
+              </div>
+              <p class="notice notice-demo" id="contactResult" role="status" hidden></p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

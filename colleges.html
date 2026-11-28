@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>الكليات والأقسام · Modern Learning Skills</title>
+  <meta name="description" content="كليات وأقسام وتخصصات تجريبية مع أمثلة على مقرراتها.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="public" data-page="colleges">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل القوائم والبحث.</p></div></noscript>
+  <main id="main" tabindex="-1">
+
+    <section class="section" aria-labelledby="colleges-title">
+      <div class="container stack">
+        <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li aria-current="page">الكليات والأقسام</li></ol></nav>
+        <div class="section-head">
+          <h1 id="colleges-title">الكليات والأقسام والتخصصات</h1>
+          <p class="lead">هيكل تجريبي للعرض، وليس قائمة رسمية بكليات أي جامعة. كل قسم يعرض أمثلة على مقرراته.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="field">
+            <label for="collegeSearch">ابحث عن قسم أو مقرر</label>
+            <input class="input" id="collegeSearch" type="search" placeholder="مثال: قواعد البيانات أو التسويق" data-filter-for="collegeRows" data-filter-type="text">
+            <p class="hint">اكتب اسم التخصص أو المقرر، وسيتصفى الجدول تلقائياً.</p>
+          </div>
+          <p class="result-count" data-filter-count="collegeRows" aria-live="polite"></p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="sr-only">الكليات والأقسام والتخصصات وأمثلة على المقررات</caption>
+            <thead>
+              <tr><th scope="col">الكلية</th><th scope="col">القسم</th><th scope="col">التخصصات</th><th scope="col">أمثلة على المقررات</th></tr>
+            </thead>
+            <tbody id="collegeRows">
+              <tr data-filter-item data-search="كلية الحوسبة ونظم المعلومات هندسة البرمجيات تطوير الويب اختبار البرمجيات تطوير تطبيقات الويب هندسة المتطلبات"><td>كلية الحوسبة ونظم المعلومات</td><td>هندسة البرمجيات</td><td>تطوير الويب والتطبيقات المحمولة، واختبار البرمجيات</td><td>تطوير تطبيقات الويب، هندسة المتطلبات، اختبار البرمجيات</td></tr>
+              <tr data-filter-item data-search="كلية الحوسبة ونظم المعلومات علوم الحاسب الخوارزميات قواعد البيانات الذكاء الاصطناعي نظم التشغيل"><td>كلية الحوسبة ونظم المعلومات</td><td>علوم الحاسب</td><td>الخوارزميات، قواعد البيانات، الذكاء الاصطناعي</td><td>تحليل الخوارزميات، نظم التشغيل، مقدمة في الذكاء الاصطناعي</td></tr>
+              <tr data-filter-item data-search="كلية الحوسبة ونظم المعلومات نظم المعلومات قواعد البيانات تحليل النظم تفاعل الإنسان مع الحاسب"><td>كلية الحوسبة ونظم المعلومات</td><td>نظم المعلومات</td><td>قواعد البيانات، تحليل النظم، تفاعل الإنسان مع الحاسب</td><td>قواعد البيانات، تحليل النظم، تفاعل الإنسان مع الحاسب</td></tr>
+              <tr data-filter-item data-search="كلية الهندسة الهندسة الكهربائية القوى الكهربائية التحكم الآلي نظرية الدوائر أنظمة القدرة"><td>كلية الهندسة</td><td>الهندسة الكهربائية</td><td>القوى الكهربائية، التحكم الآلي</td><td>نظرية الدوائر، أنظمة القدرة، أنظمة التحكم</td></tr>
+              <tr data-filter-item data-search="كلية الهندسة الهندسة الصناعية بحوث العمليات ضبط الجودة اقتصاد الهندسة"><td>كلية الهندسة</td><td>الهندسة الصناعية</td><td>بحوث العمليات، ضبط الجودة</td><td>بحوث العمليات، الرقابة على الجودة، اقتصاد الهندسة</td></tr>
+              <tr data-filter-item data-search="كلية إدارة الأعمال الإدارة إدارة المشاريع ريادة الأعمال مبادئ الإدارة السلوك التنظيمي"><td>كلية إدارة الأعمال</td><td>الإدارة</td><td>إدارة المشاريع، ريادة الأعمال</td><td>مبادئ الإدارة، إدارة المشاريع، السلوك التنظيمي</td></tr>
+              <tr data-filter-item data-search="كلية إدارة الأعمال التسويق التسويق الرقمي بحوث التسويق سلوك المستهلك"><td>كلية إدارة الأعمال</td><td>التسويق</td><td>التسويق الرقمي، بحوث التسويق</td><td>سلوك المستهلك، التسويق الرقمي، بحوث التسويق</td></tr>
+              <tr data-filter-item data-search="كلية العلوم الصحية التمريض الرعاية السريرية الرعاية المجتمعية أساسيات التمريض"><td>كلية العلوم الصحية</td><td>التمريض</td><td>الرعاية السريرية، الرعاية المجتمعية</td><td>أساسيات التمريض، تمريض البالغين، الأدوية الأساسية</td></tr>
+              <tr data-filter-item data-search="كلية العلوم الصحية الصحة العامة تعزيز الصحة علم الأوبئة الإحصاء الحيوي"><td>كلية العلوم الصحية</td><td>الصحة العامة</td><td>تعزيز الصحة، علم الأوبئة</td><td>علم الأوبئة، تعزيز الصحة، الإحصاء الحيوي</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" data-filter-empty="collegeRows" hidden>لا يوجد قسم أو مقرر يطابق البحث. جرّب كلمة أقصر.</div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="next-title">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 id="next-title">تبحث عن قسمك؟</h2>
+            <p>بعد تسجيل الدخول يظهر القسم والمقررات في لوحة الطالب. هذه الصفحة تعرض أمثلة فقط.</p>
+          </div>
+          <div class="cluster">
+            <a class="btn btn-accent" href="login.html">تسجيل الدخول</a>
+            <a class="btn btn-ghost" href="contact.html">اطرح سؤالاً</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

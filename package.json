@@ -1,0 +1,15 @@
+{
+  "name": "mls-platform",
+  "version": "1.0.0",
+  "description": "Modern Learning Skills (M.L.S) - Production University Portal powered by Supabase PostgreSQL, Auth, RLS, and Storage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node tests/verify-app.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}

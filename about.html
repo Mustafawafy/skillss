@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>عن المنصة · Modern Learning Skills</title>
+  <meta name="description" content="فكرة Modern Learning Skills ورؤيتها ورسالتها والمشكلات التي تعالجها.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="public" data-page="about">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل القوائم والتفاعلات.</p></div></noscript>
+  <main id="main" tabindex="-1">
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="container stack">
+        <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li aria-current="page">عن المنصة</li></ol></nav>
+        <div class="section-head">
+          <h1 id="about-title">عن Modern Learning Skills</h1>
+          <p class="lead">منصة جامعية تجمع الخدمات الأكاديمية في مكان واحد، وتسهّل وصول الطالب وعضو هيئة التدريس إلى ما يحتاجونه يومياً.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h2>الفكرة</h2>
+            <p>المنصة تنظم الجداول والمقررات والتكاليف والدرجات والإعلانات، وتتيح للطالب التواصل مع زملائه ودكاترته من مكان واحد.</p>
+          </article>
+          <article class="card">
+            <h2>الرؤية</h2>
+            <p>جامعة يصل فيها كل طالب ودكتور إلى المعلومات الدراسية بسهولة، وتكون فيها الخدمات الأكاديمية واضحة ومتاحة من أي جهاز.</p>
+          </article>
+          <article class="card">
+            <h2>الرسالة</h2>
+            <p>تجميع المحاضرات والجداول والامتحانات والتكاليف والدرجات في واجهة واحدة، ودعم التعاون الطلابي بالمجموعات والمشاريع.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="problems-title">
+      <div class="container stack">
+        <div class="section-head">
+          <h2 id="problems-title">المشكلات التي تعالجها المنصة</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card"><h3>معلومات متفرقة</h3><p>الإعلانات تنتشر بين مجموعات ورسائل كثيرة، فلا يعرف الطالب أين يجدها.</p></article>
+          <article class="card"><h3>صعوبة الوصول للمواعيد</h3><p>المحاضرات والجداول والامتحانات والتكاليف تحتاج إلى مكان واحد يعرضها بوضوح.</p></article>
+          <article class="card"><h3>ضعف التواصل</h3><p>يحتاج الطالب إلى قناة واضحة لطرح الأسئلة ومتابعة ردها.</p></article>
+          <article class="card"><h3>غياب متابعة موحدة</h3><p>الدرجات والحضور وما يحتاج إلى تحسين لا تظهر في صورة واحدة.</p></article>
+          <article class="card"><h3>قلة التعاون</h3><p>يحتاج الطلاب إلى مجموعات دراسية وفرق مشاريع يجدونها بسهولة.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="goals-title">
+      <div class="container split">
+        <div>
+          <h2 id="goals-title">أهداف المنصة</h2>
+          <p>كل صفحة في المنصة مرتبطة بهدف من هذه الأهداف.</p>
+        </div>
+        <ul class="list-plain card">
+          <li class="list-item"><span>تحسين التواصل بين الطلاب وأعضاء هيئة التدريس والإدارة.</span></li>
+          <li class="list-item"><span>تنظيم المقررات والمحاضرات والجداول والامتحانات.</span></li>
+          <li class="list-item"><span>توفير المواد التعليمية في مكان واحد حسب المقرر.</span></li>
+          <li class="list-item"><span>متابعة الدرجات والحضور والتقدم الأكاديمي.</span></li>
+          <li class="list-item"><span>دعم التعاون الطلابي في المجموعات والمشاريع.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="demo-title">
+      <div class="container">
+        <p class="notice notice-warn"><span><strong id="demo-title">تنبيه:</strong> هذه نسخة تجريبية للواجهة الأمامية. البيانات وهمية، وتسجيل الدخول محاكى، ولا توجد قاعدة بيانات أو خدمة ذكاء اصطناعي متصلة.</span></p>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

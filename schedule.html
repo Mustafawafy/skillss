@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>الجداول والامتحانات · Modern Learning Skills</title>
+  <meta name="description" content="جدول تجريبي للمحاضرات والشعب وجدول الامتحانات القادمة.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="student" data-page="schedule">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل قائمة الأيام.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">بيانات تجريبية. تحقق من القنوات الرسمية للجامعة لأي موعد حقيقي.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><a href="student-dashboard.html">لوحة الطالب</a></li><li aria-current="page">الجداول والامتحانات</li></ol></nav>
+
+    <header class="page-head">
+      <h1>الجداول والامتحانات</h1>
+      <p>الجدول الأول للمحاضرات والشعب. الشعبة مجموعة صغيرة من الطلاب تحضر تطبيقاً عملياً أو تمريناً مع مساعد التدريس. الجدول الثاني لمواعيد الامتحانات.</p>
+    </header>
+
+    <section class="block" aria-labelledby="lectures-title">
+      <h2 id="lectures-title">المحاضرات والشعب</h2>
+      <div class="filter-bar">
+        <div class="field narrow">
+          <label for="dayFilter">اختر اليوم</label>
+          <select class="select" id="dayFilter" data-filter-for="lectureRows" data-filter-type="select" data-filter-attr="day">
+            <option value="all">كل الأيام</option>
+            <option>الأحد</option>
+            <option>الاثنين</option>
+            <option>الثلاثاء</option>
+            <option>الأربعاء</option>
+            <option>الخميس</option>
+          </select>
+          <p class="hint">اختر يوماً لتعرض المحاضرات والشعب في هذا اليوم فقط.</p>
+        </div>
+        <p class="result-count" data-filter-count="lectureRows" aria-live="polite"></p>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">جدول المحاضرات والشعب التجريبي</caption>
+          <thead><tr><th scope="col">اليوم</th><th scope="col">الوقت</th><th scope="col">المادة</th><th scope="col">المدرس</th><th scope="col">المكان</th><th scope="col">النوع</th></tr></thead>
+          <tbody id="lectureRows">
+            <tr data-filter-item data-day="الأحد"><td>الأحد</td><td>9:00 – 10:30 ص</td><td>تطوير تطبيقات الويب</td><td>د. رنا العتيبي</td><td>القاعة ب-204</td><td><span class="badge badge-info">محاضرة</span></td></tr>
+            <tr data-filter-item data-day="الاثنين"><td>الاثنين</td><td>11:00 ص – 12:30 م</td><td>قواعد البيانات</td><td>د. كريم ناصر</td><td>المعمل 3</td><td><span class="badge badge-info">محاضرة</span></td></tr>
+            <tr data-filter-item data-day="الثلاثاء"><td>الثلاثاء</td><td>1:00 – 2:30 م</td><td>تفاعل الإنسان مع الحاسب</td><td>د. منى صالح</td><td>الاستوديو 2</td><td><span class="badge badge-gold">شعبة</span></td></tr>
+            <tr data-filter-item data-day="الأربعاء"><td>الأربعاء</td><td>12:00 – 1:30 م</td><td>تطوير تطبيقات الويب (الشعبة 2)</td><td>مساعد التدريس</td><td>المعمل 1</td><td><span class="badge badge-ok">شعبة معملية</span></td></tr>
+            <tr data-filter-item data-day="الخميس"><td>الخميس</td><td>10:00 – 11:30 ص</td><td>الاحتمالات والإحصاء</td><td>د. طارق حداد</td><td>القاعة أ-112</td><td><span class="badge badge-info">محاضرة</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-state" data-filter-empty="lectureRows" hidden>لا توجد محاضرة في هذا اليوم.</div>
+    </section>
+
+    <section class="block" aria-labelledby="exams-title">
+      <h2 id="exams-title">الامتحانات القادمة</h2>
+      <p class="muted">مواعيد تجريبية للعرض.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">جدول الامتحانات القادمة التجريبي</caption>
+          <thead><tr><th scope="col">الموعد</th><th scope="col">المادة</th><th scope="col">نوع الامتحان</th><th scope="col">المكان</th><th scope="col">الحالة</th></tr></thead>
+          <tbody>
+            <tr><td>الأحد 6 ديسمبر 2026 · 9:00 – 11:00 ص</td><td>قواعد البيانات</td><td>امتحان منتصف الفصل</td><td>القاعة أ</td><td><span class="badge badge-warn">مجدول</span></td></tr>
+            <tr><td>الأربعاء 9 ديسمبر 2026 · 9:00 – 11:00 ص</td><td>الاحتمالات والإحصاء</td><td>امتحان نهائي</td><td>القاعة ب</td><td><span class="badge badge-warn">مجدول</span></td></tr>
+            <tr><td>الاثنين 14 ديسمبر 2026 · 11:00 ص – 12:00 م</td><td>تطوير تطبيقات الويب</td><td>اختبار عملي</td><td>المعمل 1</td><td><span class="badge badge-warn">مجدول</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">لتغيير موعد، تواصل مع الدعم من <a href="contact.html">صفحة اتصل بنا</a>.</p>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>لوحة الإدارة · Modern Learning Skills</title>
+  <meta name="description" content="لوحة الإدارة التجريبية: الحسابات والكليات والمقررات والجداول والإعلانات والمفقودات والصلاحيات.">
+  <link rel="icon" href="images/mls-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{if(localStorage.getItem("mls-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/i18n/en-ui.js"></script>
+  <script defer src="js/i18n/en-public-student.js"></script>
+  <script defer src="js/i18n/en-staff.js"></script>
+  <script defer src="js/i18n/en-data.js"></script>
+  <script defer src="js/i18n/en-prod.js"></script>
+  <script defer src="js/vendor/supabase.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/services/supabase-client.js"></script>
+  <script defer src="js/services/store.js"></script>
+  <script defer src="js/services/pages.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-area="admin" data-page="admin-dashboard">
+  <noscript><div class="container"><p class="notice notice-warn">هذه النسخة التجريبية تحتاج إلى JavaScript لتعمل الإجراءات والبحث.</p></div></noscript>
+  <main id="main" class="app-main" tabindex="-1">
+
+    <div class="demo-ribbon" role="note">بيانات إدارية تجريبية. الإجراءات لا تغيّر أي نظام حقيقي.</div>
+    <nav class="breadcrumb" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li>منطقة الإدارة</li><li aria-current="page">لوحة الإدارة</li></ol></nav>
+
+    <header class="page-head">
+      <h1>لوحة الإدارة</h1>
+      <p>من هنا تدير الحسابات والكليات والمقررات والجداول والإعلانات وبلاغات المفقودات والصلاحيات. كل إجراء يُحدّث الصف المعني مباشرة.</p>
+    </header>
+
+    <div class="kpi-grid" aria-label="ملخص">
+      <article class="stat"><span class="stat-label">حسابات الطلاب المعروضة</span><span class="stat-value">4</span><span class="stat-note">عينة تجريبية</span></article>
+      <article class="stat"><span class="stat-label">حسابات أعضاء هيئة التدريس</span><span class="stat-value">4</span><span class="stat-note">عينة تجريبية</span></article>
+      <article class="stat"><span class="stat-label">بلاغات مفقودات مفتوحة</span><span class="stat-value">3</span><span class="stat-note">من 4 بلاغات</span></article>
+      <article class="stat"><span class="stat-label">أدوار الصلاحيات</span><span class="stat-value">3</span><span class="stat-note">طالب، وعضو هيئة تدريس، وإدارة</span></article>
+    </div>
+
+    <section id="students" class="block" aria-labelledby="students-title">
+      <h2 id="students-title">حسابات الطلاب</h2>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="stSearch">ابحث بالاسم أو الرقم الجامعي</label>
+          <input class="input" id="stSearch" type="search" placeholder="مثال: عمر خليل أو DEMO-2026" data-filter-for="studentRows" data-filter-type="text">
+        </div>
+        <div class="field narrow">
+          <label for="stStatus">الحالة</label>
+          <select class="select" id="stStatus" data-filter-for="studentRows" data-filter-type="select" data-filter-attr="status">
+            <option value="all">كل الحالات</option>
+            <option value="active">نشط</option>
+            <option value="pending">بانتظار التوثيق</option>
+            <option value="disabled">موقوف</option>
+          </select>
+        </div>
+        <p class="result-count" data-filter-count="studentRows" aria-live="polite"></p>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">عينة من حسابات الطلاب التجريبية</caption>
+          <thead><tr><th scope="col">الاسم</th><th scope="col">الرقم الجامعي</th><th scope="col">التخصص والسنة</th><th scope="col">الحالة</th><th scope="col">الإجراءات</th></tr></thead>
+          <tbody id="studentRows">
+            <tr data-filter-item data-row data-name="عمر خليل" data-status="active" data-search="عمر خليل DEMO-2026-001 هندسة البرمجيات السنة الثالثة">
+              <td>عمر خليل</td><td class="num">DEMO-2026-001</td><td>هندسة البرمجيات · السنة الثالثة</td>
+              <td><span class="badge badge-ok" data-status-badge>نشط</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="details" data-title="عمر خليل" data-intro="بيانات تجريبية للعرض فقط." data-rows='[["الرقم الجامعي","DEMO-2026-001"],["الكلية","كلية الحوسبة ونظم المعلومات"],["التخصص","هندسة البرمجيات"],["نسبة الحضور","86%"],["المعدل التراكمي","3.41 من 4"]]'>عرض</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="disable-account" data-name="عمر خليل">تعطيل</button>
+              </div></td>
+            </tr>
+            <tr data-filter-item data-row data-name="سارة محمود" data-status="active" data-search="سارة محمود DEMO-2026-002 هندسة البرمجيات السنة الثانية">
+              <td>سارة محمود</td><td class="num">DEMO-2026-002</td><td>هندسة البرمجيات · السنة الثانية</td>
+              <td><span class="badge badge-ok" data-status-badge>نشط</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="details" data-title="سارة محمود" data-intro="بيانات تجريبية للعرض فقط." data-rows='[["الرقم الجامعي","DEMO-2026-002"],["الكلية","كلية الحوسبة ونظم المعلومات"],["التخصص","هندسة البرمجيات"],["نسبة الحضور","92%"],["المعدل التراكمي","3.20 من 4"]]'>عرض</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="disable-account" data-name="سارة محمود">تعطيل</button>
+              </div></td>
+            </tr>
+            <tr data-filter-item data-row data-name="يوسف علي" data-status="pending" data-search="يوسف علي DEMO-2025-118 علوم الحاسب السنة الرابعة بانتظار التوثيق">
+              <td>يوسف علي</td><td class="num">DEMO-2025-118</td><td>علوم الحاسب · السنة الرابعة</td>
+              <td><span class="badge badge-warn" data-status-badge>بانتظار التوثيق</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-action="verify-account" data-name="يوسف علي">توثيق الحساب</button>
+              </div></td>
+            </tr>
+            <tr data-filter-item data-row data-name="لينا حداد" data-status="active" data-search="لينا حداد DEMO-2026-044 إدارة الأعمال السنة الأولى">
+              <td>لينا حداد</td><td class="num">DEMO-2026-044</td><td>إدارة الأعمال · السنة الأولى</td>
+              <td><span class="badge badge-ok" data-status-badge>نشط</span></td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="details" data-title="لينا حداد" data-intro="بيانات تجريبية للعرض فقط." data-rows='[["الرقم الجامعي","DEMO-2026-044"],["الكلية","كلية إدارة الأعمال"],["التخصص","إدارة الأعمال"],["نسبة الحضور","88%"],["المعدل التراكمي","3.05 من 4"]]'>عرض</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="disable-account" data-name="لينا حداد">تعطيل</button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-state" data-filter-empty="studentRows" hidden>لا يوجد حساب يطابق البحث أو الحالة المختارة.</div>
+    </section>
+
+    <section id="lecturers" class="block" aria-labelledby="lecturers-title">
+      <h2 id="lecturers-title">حسابات أعضاء هيئة التدريس</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">عينة من حسابات أعضاء هيئة التدريس التجريبية</caption>
+          <thead><tr><th scope="col">الاسم</th><th scope="col">القسم</th><th scope="col">المقرر</th><th scope="col">الدور</th><th scope="col">الإجراءات</th></tr></thead>
+          <tbody>
+            <tr data-row data-name="د. رنا العتيبي" data-role="محاضر">
+              <td>د. رنا العتيبي</td><td>هندسة البرمجيات</td><td>تطوير تطبيقات الويب</td><td data-role-cell>محاضر</td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="change-role">تغيير الدور</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="disable-account" data-name="د. رنا العتيبي">تعطيل</button>
+              </div></td>
+            </tr>
+            <tr data-row data-name="د. كريم ناصر" data-role="محاضر">
+              <td>د. كريم ناصر</td><td>علوم الحاسب</td><td>قواعد البيانات</td><td data-role-cell>محاضر</td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="change-role">تغيير الدور</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="disable-account" data-name="د. كريم ناصر">تعطيل</button>
+              </div></td>
+            </tr>
+            <tr data-row data-name="د. منى صالح" data-role="محاضر">
+              <td>د. منى صالح</td><td>نظم المعلومات</td><td>تفاعل الإنسان مع الحاسب</td><td data-role-cell>محاضر</td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="change-role">تغيير الدور</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="disable-account" data-name="د. منى صالح">تعطيل</button>
+              </div></td>
+            </tr>
+            <tr data-row data-name="د. طارق حداد" data-role="منسق مقرر">
+              <td>د. طارق حداد</td><td>الرياضيات</td><td>الاحتمالات والإحصاء</td><td data-role-cell>منسق مقرر</td>
+              <td><div class="item-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="change-role">تغيير الدور</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="disable-account" data-name="د. طارق حداد">تعطيل</button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="colleges" class="block" aria-labelledby="colleges-title">
+      <h2 id="colleges-title">الكليات والأقسام</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">الكليات وعدد أقسامها</caption>
+          <thead><tr><th scope="col">الكلية</th><th scope="col" class="num">عدد الأقسام</th><th scope="col">الحالة</th><th scope="col">الإجراءات</th></tr></thead>
+          <tbody>
+            <tr data-row data-status-value="نشطة"><td data-name-cell>كلية الحوسبة ونظم المعلومات</td><td class="num">3</td><td><span class="badge badge-ok" data-status-badge>نشطة</span></td><td><div class="item-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="edit-college">تعديل</button></div></td></tr>
+            <tr data-row data-status-value="نشطة"><td data-name-cell>كلية الهندسة</td><td class="num">2</td><td><span class="badge badge-ok" data-status-badge>نشطة</span></td><td><div class="item-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="edit-college">تعديل</button></div></td></tr>
+            <tr data-row data-status-value="نشطة"><td data-name-cell>كلية إدارة الأعمال</td><td class="num">2</td><td><span class="badge badge-ok" data-status-badge>نشطة</span></td><td><div class="item-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="edit-college">تعديل</button></div></td></tr>
+            <tr data-row data-status-value="نشطة"><td data-name-cell>كلية العلوم الصحية</td><td class="num">2</td><td><span class="badge badge-ok" data-status-badge>نشطة</span></td><td><div class="item-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="edit-college">تعديل</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dash-grid equal">
+        <section class="panel" aria-labelledby="dept-title">
+          <div class="panel-head"><h3 id="dept-title">أقسام مضافة</h3></div>
+          <div class="table-wrap">
+            <table class="table">
+              <caption class="sr-only">الأقسام المضافة في الكليات</caption>
+              <thead><tr><th scope="col">الكلية</th><th scope="col">القسم</th><th scope="col">الحالة</th></tr></thead>
+              <tbody id="departmentsTable">
+                <tr><td>كلية الحوسبة ونظم المعلومات</td><td>هندسة البرمجيات</td><td>نشط</td></tr>
+                <tr><td>كلية الهندسة</td><td>الهندسة الكهربائية</td><td>نشط</td></tr>
+                <tr><td>كلية العلوم الصحية</td><td>التمريض</td><td>نشط</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="add-dept-title">
+          <div class="panel-head"><h3 id="add-dept-title">إضافة قسم</h3></div>
+          <div class="panel-body">
+            <form class="form-grid" data-form="department">
+              <div class="field">
+                <label for="dCollege">الكلية</label>
+                <select class="select" id="dCollege" name="college" required>
+                  <option value="">اختر الكلية</option>
+                  <option>كلية الحوسبة ونظم المعلومات</option>
+                  <option>كلية الهندسة</option>
+                  <option>كلية إدارة الأعمال</option>
+                  <option>كلية العلوم الصحية</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dName">اسم القسم</label>
+                <input class="input" id="dName" name="department" type="text" maxlength="80" placeholder="مثال: الهندسة المدنية" required>
+              </div>
+              <button type="submit" class="btn btn-primary">حفظ القسم</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="courses" class="block" aria-labelledby="courses-title">
+      <h2 id="courses-title">المقررات</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">المقررات التجريبية</caption>
+          <thead><tr><th scope="col">المقرر</th><th scope="col">المدرس</th><th scope="col">المستوى</th><th scope="col">الحالة</th></tr></thead>
+          <tbody>
+            <tr><td>تطوير تطبيقات الويب</td><td>د. رنا العتيبي</td><td>المستوى الثالث</td><td><span class="badge badge-ok">نشط</span></td></tr>
+            <tr><td>قواعد البيانات</td><td>د. كريم ناصر</td><td>المستوى الثالث</td><td><span class="badge badge-ok">نشط</span></td></tr>
+            <tr><td>تفاعل الإنسان مع الحاسب</td><td>د. منى صالح</td><td>المستوى الثالث</td><td><span class="badge badge-ok">نشط</span></td></tr>
+            <tr><td>الاحتمالات والإحصاء</td><td>د. طارق حداد</td><td>المستوى الثاني</td><td><span class="badge badge-ok">نشط</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="schedules" class="block" aria-labelledby="schedules-title">
+      <h2 id="schedules-title">الجداول والامتحانات</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">مواعيد الامتحانات التجريبية</caption>
+          <thead><tr><th scope="col">الامتحان</th><th scope="col">المادة</th><th scope="col">التاريخ</th><th scope="col">الوقت</th><th scope="col">المكان</th><th scope="col">الإجراءات</th></tr></thead>
+          <tbody>
+            <tr data-row data-exam="امتحان منتصف الفصل" data-iso="2026-12-06" data-time="09:00" data-room="القاعة أ">
+              <td>امتحان منتصف الفصل</td><td>قواعد البيانات</td><td data-date-cell>الأحد 6 ديسمبر 2026</td><td data-time-cell>09:00</td><td data-room-cell>القاعة أ</td>
+              <td><div class="item-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="change-schedule">تغيير الموعد</button></div></td>
+            </tr>
+            <tr data-row data-exam="امتحان نهائي" data-iso="2026-12-09" data-time="09:00" data-room="القاعة ب">
+              <td>امتحان نهائي</td><td>الاحتمالات والإحصاء</td><td data-date-cell>الأربعاء 9 ديسمبر 2026</td><td data-time-cell>09:00</td><td data-room-cell>القاعة ب</td>
+              <td><div class="item-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="change-schedule">تغيير الموعد</button></div></td>
+            </tr>
+            <tr data-row data-exam="اختبار عملي" data-iso="2026-12-14" data-time="11:00" data-room="المعمل 1">
+              <td>اختبار عملي</td><td>تطوير تطبيقات الويب</td><td data-date-cell>الاثنين 14 ديسمبر 2026</td><td data-time-cell>11:00</td><td data-room-cell>المعمل 1</td>
+              <td><div class="item-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="change-schedule">تغيير الموعد</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="announcements" class="block" aria-labelledby="ann-admin-title">
+      <h2 id="ann-admin-title">الإعلانات</h2>
+      <div class="dash-grid equal">
+        <section class="panel" aria-labelledby="ann-form-title">
+          <div class="panel-head"><h3 id="ann-form-title">إعلان للجميع</h3></div>
+          <div class="panel-body">
+            <form class="form-grid" data-form="announcement" data-target="adminAnnouncements">
+              <div class="field">
+                <label for="aaTitle">عنوان الإعلان</label>
+                <input class="input" id="aaTitle" name="title" type="text" maxlength="90" required>
+              </div>
+              <div class="field">
+                <label for="aaDetail">نص الإعلان</label>
+                <textarea class="textarea" id="aaDetail" name="detail" rows="3" maxlength="400" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">نشر الإعلان</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="ann-list-title">
+          <div class="panel-head"><h3 id="ann-list-title">إعلانات منشورة</h3></div>
+          <ul class="list-plain" id="adminAnnouncements">
+            <li class="list-item"><div><p class="item-title">مواعيد امتحانات منتصف الفصل منشورة</p><p class="item-meta">جميع الطلاب · 25 نوفمبر 2026</p></div></li>
+            <li class="list-item"><div><p class="item-title">البلاغات عن المفقودات متاحة إلكترونياً</p><p class="item-meta">جميع الطلاب · 22 نوفمبر 2026</p></div></li>
+            <li class="list-item"><div><p class="item-title">ورشة عن الإرشاد الأكاديمي</p><p class="item-meta">طلاب السنة الثالثة · 20 نوفمبر 2026</p></div></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="lost-found" class="block" aria-labelledby="lf-admin-title">
+      <h2 id="lf-admin-title">تقارير المفقودات</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">بلاغات المفقودات التجريبية</caption>
+          <thead><tr><th scope="col">الشيء</th><th scope="col">النوع</th><th scope="col">المكان</th><th scope="col">تاريخ البلاغ</th><th scope="col">الحالة</th><th scope="col">الإجراءات</th></tr></thead>
+          <tbody>
+            <tr data-row data-status="open"><td>زجاجة مياه زرقاء</td><td>مفقود</td><td>مكتبة الدور الثاني</td><td>24 نوفمبر 2026</td><td><span class="badge badge-warn" data-status-badge>مفتوح</span></td><td><div class="item-actions"><button type="button" class="btn btn-outline btn-sm" data-action="mark-returned">تم الإرجاع</button></div></td></tr>
+            <tr data-row data-status="open"><td>بطاقة طالب</td><td>موجود</td><td>مدخل الكافتيريا</td><td>25 نوفمبر 2026</td><td><span class="badge badge-warn" data-status-badge>مفتوح</span></td><td><div class="item-actions"><button type="button" class="btn btn-outline btn-sm" data-action="mark-returned">تم الإرجاع</button></div></td></tr>
+            <tr data-row data-status="open"><td>شمسية سوداء</td><td>موجود</td><td>لوبي مبنى ب</td><td>26 نوفمبر 2026</td><td><span class="badge badge-warn" data-status-badge>مفتوح</span></td><td><div class="item-actions"><button type="button" class="btn btn-outline btn-sm" data-action="mark-returned">تم الإرجاع</button></div></td></tr>
+            <tr data-row data-status="returned"><td>آلة حاسبة علمية</td><td>مفقود</td><td>القاعة ب-204</td><td>23 نوفمبر 2026</td><td><span class="badge badge-ok" data-status-badge>تم الإرجاع</span></td><td><div class="item-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="details" data-title="آلة حاسبة علمية" data-intro="بلاغ تجريبي." data-rows='[["النوع","مفقود"],["المكان","القاعة ب-204"],["الوصف","آلة بزاوية مكسورة"],["الحالة","تم الإرجاع (تجريبي)"]]'>التفاصيل</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="permissions" class="block" aria-labelledby="perm-title">
+      <h2 id="perm-title">الصلاحيات</h2>
+      <p class="notice notice-warn">تغيير الصلاحيات هنا تجريبي، ولا يغيّر الوصول في أي نظام.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">مصفوفة الصلاحيات حسب الدور</caption>
+          <thead><tr><th scope="col">الصلاحية</th><th scope="col" class="num">طالب</th><th scope="col" class="num">عضو هيئة تدريس</th><th scope="col" class="num">إدارة</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>عرض الجدول والدرجات الخاصة بي</td>
+              <td class="num"><input type="checkbox" checked data-permission="عرض الجدول والدرجات - طالب" aria-label="عرض الجدول والدرجات، طالب"></td>
+              <td class="num"><input type="checkbox" checked data-permission="عرض الجدول والدرجات - عضو هيئة تدريس" aria-label="عرض الجدول والدرجات، عضو هيئة تدريس"></td>
+              <td class="num"><input type="checkbox" checked data-permission="عرض الجدول والدرجات - إدارة" aria-label="عرض الجدول والدرجات، إدارة"></td>
+            </tr>
+            <tr>
+              <td>رفع المواد الدراسية</td>
+              <td class="num"><input type="checkbox" data-permission="رفع المواد - طالب" aria-label="رفع المواد الدراسية، طالب"></td>
+              <td class="num"><input type="checkbox" checked data-permission="رفع المواد - عضو هيئة تدريس" aria-label="رفع المواد الدراسية، عضو هيئة تدريس"></td>
+              <td class="num"><input type="checkbox" data-permission="رفع المواد - إدارة" aria-label="رفع المواد الدراسية، إدارة"></td>
+            </tr>
+            <tr>
+              <td>نشر الدرجات</td>
+              <td class="num"><input type="checkbox" data-permission="نشر الدرجات - طالب" aria-label="نشر الدرجات، طالب"></td>
+              <td class="num"><input type="checkbox" checked data-permission="نشر الدرجات - عضو هيئة تدريس" aria-label="نشر الدرجات، عضو هيئة تدريس"></td>
+              <td class="num"><input type="checkbox" data-permission="نشر الدرجات - إدارة" aria-label="نشر الدرجات، إدارة"></td>
+            </tr>
+            <tr>
+              <td>إدارة الحسابات</td>
+              <td class="num"><input type="checkbox" data-permission="إدارة الحسابات - طالب" aria-label="إدارة الحسابات، طالب"></td>
+              <td class="num"><input type="checkbox" data-permission="إدارة الحسابات - عضو هيئة تدريس" aria-label="إدارة الحسابات، عضو هيئة تدريس"></td>
+              <td class="num"><input type="checkbox" checked data-permission="إدارة الحسابات - إدارة" aria-label="إدارة الحسابات، إدارة"></td>
+            </tr>
+            <tr>
+              <td>إدارة الجداول والامتحانات</td>
+              <td class="num"><input type="checkbox" data-permission="إدارة الجداول - طالب" aria-label="إدارة الجداول والامتحانات، طالب"></td>
+              <td class="num"><input type="checkbox" data-permission="إدارة الجداول - عضو هيئة تدريس" aria-label="إدارة الجداول والامتحانات، عضو هيئة تدريس"></td>
+              <td class="num"><input type="checkbox" checked data-permission="إدارة الجداول - إدارة" aria-label="إدارة الجداول والامتحانات، إدارة"></td>
+            </tr>
+            <tr>
+              <td>نشر الإعلانات</td>
+              <td class="num"><input type="checkbox" data-permission="نشر الإعلانات - طالب" aria-label="نشر الإعلانات، طالب"></td>
+              <td class="num"><input type="checkbox" checked data-permission="نشر الإعلانات - عضو هيئة تدريس" aria-label="نشر الإعلانات، عضو هيئة تدريس"></td>
+              <td class="num"><input type="checkbox" checked data-permission="نشر الإعلانات - إدارة" aria-label="نشر الإعلانات، إدارة"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
